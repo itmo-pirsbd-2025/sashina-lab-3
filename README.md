@@ -13,9 +13,15 @@ mvn clean package
 java -jar target/benchmarks.jar TreiberStackBenchmark
 ```
 
-Для тестов запустить:
+Для тестов (обычных) запустить:
 ```shell
 mvn test
+```
+
+Для jcstress тестов запустить:
+```shell
+mvn clean install
+java -jar target/jcstress.jar
 ```
 
 ## Реализация
@@ -24,9 +30,7 @@ mvn test
 с `AtomicReference`. А потом я нашла ABA-проблему и переделала на `AtomicStampedReference`. В отличие
 от первой реализации теперь используются `stamps`, для контроля версии.
 
-Сложнее было реализовать тесты, которые бы проверяли работу в многопоточной среде. Возможно, решение
-не очень изящное с ипользованием `Executors` прям в тесте. Также был написан тест для ловли
-ABA-проблемы.
+Были написаны обычные junit тесты и jcstress. Посмотреть результаты можно [тут](./lab-3/results/index.html).
 
 Был также сделан бенчмарк. В качестве сравнения использовалась `ConcurrentLinkedQueue`.
 Посмотрим на результаты:
