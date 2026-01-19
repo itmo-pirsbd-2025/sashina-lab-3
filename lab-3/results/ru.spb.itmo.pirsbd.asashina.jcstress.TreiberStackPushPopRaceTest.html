@@ -1,0 +1,2276 @@
+
+<html>
+<head>
+<title>Java Concurrency Stress test report</title>
+ <style type="text/css">
+   * { font-family: Arial; }
+   table { font-size: 9pt; }
+   a { color: #000000; }
+   .progress { padding: 0px; }
+   .header { text-align: left; }
+   .section1 { font-size: 12pt; background-color: #BDB76B; color: #000000; font-weight: bold;}
+   .section2 { font-size: 12pt; background-color: #F0E68C; color: #000000; font-weight: bold;}
+   .cell1 { background-color: #FAFAD2; }
+   .cell2 { background-color: #EEE8AA; }
+   .passedProgress { background-color: #00AA00; color: #FFFFFF; text-align: center; font-weight: bold; }
+   .failedProgress { background-color: #FF0000; color: #FFFFFF; text-align: center; font-weight: bold; }
+   .passed { color: #00AA00; text-align: center; font-weight: bold; }
+   .failed { color: #FF0000; text-align: center; font-weight: bold; }
+   .interesting { color: #0000FF; text-align: center; font-weight: bold; }
+   .spec { color: #AAAA00; text-align: center; font-weight: bold; }
+   .endResult { font-size: 48pt; text-align: center; font-weight: bold; }
+ </style>
+</head>
+<body>
+<h1>ru.spb.itmo.pirsbd.asashina.jcstress.TreiberStackPushPopRaceTest</h1>
+<h3>Description and references</h3>
+<p>null</p>
+<h3>Environment</h3>
+<table>
+<tr>
+<td nowrap>java.specification.name</td>
+<td nowrap>Java Platform API Specification</td>
+</tr>
+<tr>
+<td nowrap>java.specification.vendor</td>
+<td nowrap>Oracle Corporation</td>
+</tr>
+<tr>
+<td nowrap>java.specification.version</td>
+<td nowrap>23</td>
+</tr>
+<tr>
+<td nowrap>java.vendor</td>
+<td nowrap>Oracle Corporation</td>
+</tr>
+<tr>
+<td nowrap>java.version</td>
+<td nowrap>23.0.1</td>
+</tr>
+<tr>
+<td nowrap>java.vm.name</td>
+<td nowrap>Java HotSpot(TM) 64-Bit Server VM</td>
+</tr>
+<tr>
+<td nowrap>java.vm.vendor</td>
+<td nowrap>Oracle Corporation</td>
+</tr>
+<tr>
+<td nowrap>java.vm.version</td>
+<td nowrap>23.0.1+11-39</td>
+</tr>
+<tr>
+<td nowrap>os.arch</td>
+<td nowrap>aarch64</td>
+</tr>
+<tr>
+<td nowrap>os.name</td>
+<td nowrap>Mac OS X</td>
+</tr>
+<tr>
+<td nowrap>os.version</td>
+<td nowrap>26.2</td>
+</tr>
+</table>
+<h3>Results</h3>
+<table cellpadding=5 border=1>
+<tr>
+<th>Compilation Mode</th>
+<th>Scheduling Class</th>
+<th>Java Options</th>
+<th>Status</th>
+<th colspan=3>Observed States</th>
+</tr>
+<tr>
+<th colspan=4></th>
+<th nowrap align='center'>1, null</th>
+<th nowrap align='center'>null, 1</th>
+<th nowrap align='center'>null, null</th>
+</tr>
+<tr>
+<td colspan=4></td>
+<td>Acceptable</td>
+<td>Acceptable</td>
+<td>Acceptable</td>
+</tr>
+<tr>
+<td colspan=4></td>
+<td>Первый pop() увидел push(1), второй - нет</td>
+<td>Второй pop() увидел push(1), первый - нет</td>
+<td>Оба pop() выполнились до push()</td>
+</tr>
+<tr>
+<td nowrap valign=top width=10><pre>split
+    pusher: Interpreter
+    popper1: Interpreter
+    popper2: Interpreter
+</pre></td>
+<td nowrap valign=top width=10><pre>    pusher: package group free, core group free
+    popper1: package group free, core group free
+    popper2: package group free, core group free
+</pre></td>
+<td        valign=top width=10>
+</td>
+<td align='center' bgColor='green '>OK</td>
+<td align='right' width='33.333333333333336%' bgColor=#00ff00>9407912</td>
+<td align='right' width='33.333333333333336%' bgColor=#00ff00>10019979</td>
+<td align='right' width='33.333333333333336%' bgColor=#00ff00>4183520</td>
+</tr>
+<tr>
+<td nowrap valign=top width=10><pre>split
+    pusher: C1
+    popper1: Interpreter
+    popper2: Interpreter
+</pre></td>
+<td nowrap valign=top width=10><pre>    pusher: package group free, core group free
+    popper1: package group free, core group free
+    popper2: package group free, core group free
+</pre></td>
+<td        valign=top width=10>
+</td>
+<td align='center' bgColor='green '>OK</td>
+<td align='right' width='33.333333333333336%' bgColor=#00ff00>13286599</td>
+<td align='right' width='33.333333333333336%' bgColor=#00ff00>10342807</td>
+<td align='right' width='33.333333333333336%' bgColor=#00ff00>1774005</td>
+</tr>
+<tr>
+<td nowrap valign=top width=10><pre>split
+    pusher: C2
+    popper1: Interpreter
+    popper2: Interpreter
+</pre></td>
+<td nowrap valign=top width=10><pre>    pusher: package group free, core group free
+    popper1: package group free, core group free
+    popper2: package group free, core group free
+</pre></td>
+<td        valign=top width=10>
+</td>
+<td align='center' bgColor='green '>OK</td>
+<td align='right' width='33.333333333333336%' bgColor=#00ff00>10386885</td>
+<td align='right' width='33.333333333333336%' bgColor=#00ff00>9758573</td>
+<td align='right' width='33.333333333333336%' bgColor=#00ff00>1622753</td>
+</tr>
+<tr>
+<td nowrap valign=top width=10><pre>split
+    pusher: C2
+    popper1: Interpreter
+    popper2: Interpreter
+</pre></td>
+<td nowrap valign=top width=10><pre>    pusher: package group free, core group free
+    popper1: package group free, core group free
+    popper2: package group free, core group free
+</pre></td>
+<td        valign=top width=10>
+<pre>[-XX:+StressLCM, -XX:+StressGCM, -XX:+StressIGVN, -XX:+StressCCP, -XX:StressSeed=1388897473]</pre>
+</td>
+<td align='center' bgColor='green '>OK</td>
+<td align='right' width='33.333333333333336%' bgColor=#00ff00>9439923</td>
+<td align='right' width='33.333333333333336%' bgColor=#00ff00>9325068</td>
+<td align='right' width='33.333333333333336%' bgColor=#00ff00>1651540</td>
+</tr>
+<tr>
+<td nowrap valign=top width=10><pre>split
+    pusher: C2
+    popper1: Interpreter
+    popper2: Interpreter
+</pre></td>
+<td nowrap valign=top width=10><pre>    pusher: package group free, core group free
+    popper1: package group free, core group free
+    popper2: package group free, core group free
+</pre></td>
+<td        valign=top width=10>
+<pre>[-XX:+StressLCM, -XX:+StressGCM, -XX:+StressIGVN, -XX:+StressCCP, -XX:StressSeed=628019209]</pre>
+</td>
+<td align='center' bgColor='green '>OK</td>
+<td align='right' width='33.333333333333336%' bgColor=#00ff00>12581584</td>
+<td align='right' width='33.333333333333336%' bgColor=#00ff00>10411881</td>
+<td align='right' width='33.333333333333336%' bgColor=#00ff00>1805786</td>
+</tr>
+<tr>
+<td nowrap valign=top width=10><pre>split
+    pusher: C2
+    popper1: Interpreter
+    popper2: Interpreter
+</pre></td>
+<td nowrap valign=top width=10><pre>    pusher: package group free, core group free
+    popper1: package group free, core group free
+    popper2: package group free, core group free
+</pre></td>
+<td        valign=top width=10>
+<pre>[-XX:+StressLCM, -XX:+StressGCM, -XX:+StressIGVN, -XX:+StressCCP, -XX:StressSeed=630838821]</pre>
+</td>
+<td align='center' bgColor='green '>OK</td>
+<td align='right' width='33.333333333333336%' bgColor=#00ff00>12059549</td>
+<td align='right' width='33.333333333333336%' bgColor=#00ff00>10982576</td>
+<td align='right' width='33.333333333333336%' bgColor=#00ff00>2648006</td>
+</tr>
+<tr>
+<td nowrap valign=top width=10><pre>split
+    pusher: C2
+    popper1: Interpreter
+    popper2: Interpreter
+</pre></td>
+<td nowrap valign=top width=10><pre>    pusher: package group free, core group free
+    popper1: package group free, core group free
+    popper2: package group free, core group free
+</pre></td>
+<td        valign=top width=10>
+<pre>[-XX:+StressLCM, -XX:+StressGCM, -XX:+StressIGVN, -XX:+StressCCP, -XX:StressSeed=633719077]</pre>
+</td>
+<td align='center' bgColor='green '>OK</td>
+<td align='right' width='33.333333333333336%' bgColor=#00ff00>12559207</td>
+<td align='right' width='33.333333333333336%' bgColor=#00ff00>11233708</td>
+<td align='right' width='33.333333333333336%' bgColor=#00ff00>2183936</td>
+</tr>
+<tr>
+<td nowrap valign=top width=10><pre>split
+    pusher: C2
+    popper1: Interpreter
+    popper2: Interpreter
+</pre></td>
+<td nowrap valign=top width=10><pre>    pusher: package group free, core group free
+    popper1: package group free, core group free
+    popper2: package group free, core group free
+</pre></td>
+<td        valign=top width=10>
+<pre>[-XX:+StressLCM, -XX:+StressGCM, -XX:+StressIGVN, -XX:+StressCCP, -XX:StressSeed=878768017]</pre>
+</td>
+<td align='center' bgColor='green '>OK</td>
+<td align='right' width='33.333333333333336%' bgColor=#00ff00>12887682</td>
+<td align='right' width='33.333333333333336%' bgColor=#00ff00>11304204</td>
+<td align='right' width='33.333333333333336%' bgColor=#00ff00>2010245</td>
+</tr>
+<tr>
+<td nowrap valign=top width=10><pre>split
+    pusher: Interpreter
+    popper1: C1
+    popper2: Interpreter
+</pre></td>
+<td nowrap valign=top width=10><pre>    pusher: package group free, core group free
+    popper1: package group free, core group free
+    popper2: package group free, core group free
+</pre></td>
+<td        valign=top width=10>
+</td>
+<td align='center' bgColor='green '>OK</td>
+<td align='right' width='33.333333333333336%' bgColor=#00ff00>1088959</td>
+<td align='right' width='33.333333333333336%' bgColor=#00ff00>18096505</td>
+<td align='right' width='33.333333333333336%' bgColor=#00ff00>6504667</td>
+</tr>
+<tr>
+<td nowrap valign=top width=10><pre>split
+    pusher: C1
+    popper1: C1
+    popper2: Interpreter
+</pre></td>
+<td nowrap valign=top width=10><pre>    pusher: package group free, core group free
+    popper1: package group free, core group free
+    popper2: package group free, core group free
+</pre></td>
+<td        valign=top width=10>
+</td>
+<td align='center' bgColor='green '>OK</td>
+<td align='right' width='33.333333333333336%' bgColor=#00ff00>4493521</td>
+<td align='right' width='33.333333333333336%' bgColor=#00ff00>20383777</td>
+<td align='right' width='33.333333333333336%' bgColor=#00ff00>2676513</td>
+</tr>
+<tr>
+<td nowrap valign=top width=10><pre>split
+    pusher: C2
+    popper1: C1
+    popper2: Interpreter
+</pre></td>
+<td nowrap valign=top width=10><pre>    pusher: package group free, core group free
+    popper1: package group free, core group free
+    popper2: package group free, core group free
+</pre></td>
+<td        valign=top width=10>
+</td>
+<td align='center' bgColor='green '>OK</td>
+<td align='right' width='33.333333333333336%' bgColor=#00ff00>5724626</td>
+<td align='right' width='33.333333333333336%' bgColor=#00ff00>23972571</td>
+<td align='right' width='33.333333333333336%' bgColor=#00ff00>2915174</td>
+</tr>
+<tr>
+<td nowrap valign=top width=10><pre>split
+    pusher: C2
+    popper1: C1
+    popper2: Interpreter
+</pre></td>
+<td nowrap valign=top width=10><pre>    pusher: package group free, core group free
+    popper1: package group free, core group free
+    popper2: package group free, core group free
+</pre></td>
+<td        valign=top width=10>
+<pre>[-XX:+StressLCM, -XX:+StressGCM, -XX:+StressIGVN, -XX:+StressCCP, -XX:StressSeed=1424396372]</pre>
+</td>
+<td align='center' bgColor='green '>OK</td>
+<td align='right' width='33.333333333333336%' bgColor=#00ff00>4640997</td>
+<td align='right' width='33.333333333333336%' bgColor=#00ff00>20858091</td>
+<td align='right' width='33.333333333333336%' bgColor=#00ff00>2863683</td>
+</tr>
+<tr>
+<td nowrap valign=top width=10><pre>split
+    pusher: C2
+    popper1: C1
+    popper2: Interpreter
+</pre></td>
+<td nowrap valign=top width=10><pre>    pusher: package group free, core group free
+    popper1: package group free, core group free
+    popper2: package group free, core group free
+</pre></td>
+<td        valign=top width=10>
+<pre>[-XX:+StressLCM, -XX:+StressGCM, -XX:+StressIGVN, -XX:+StressCCP, -XX:StressSeed=1512382318]</pre>
+</td>
+<td align='center' bgColor='green '>OK</td>
+<td align='right' width='33.333333333333336%' bgColor=#00ff00>4996080</td>
+<td align='right' width='33.333333333333336%' bgColor=#00ff00>26298031</td>
+<td align='right' width='33.333333333333336%' bgColor=#00ff00>2823540</td>
+</tr>
+<tr>
+<td nowrap valign=top width=10><pre>split
+    pusher: C2
+    popper1: C1
+    popper2: Interpreter
+</pre></td>
+<td nowrap valign=top width=10><pre>    pusher: package group free, core group free
+    popper1: package group free, core group free
+    popper2: package group free, core group free
+</pre></td>
+<td        valign=top width=10>
+<pre>[-XX:+StressLCM, -XX:+StressGCM, -XX:+StressIGVN, -XX:+StressCCP, -XX:StressSeed=1832664631]</pre>
+</td>
+<td align='center' bgColor='green '>OK</td>
+<td align='right' width='33.333333333333336%' bgColor=#00ff00>4730418</td>
+<td align='right' width='33.333333333333336%' bgColor=#00ff00>20244015</td>
+<td align='right' width='33.333333333333336%' bgColor=#00ff00>2917298</td>
+</tr>
+<tr>
+<td nowrap valign=top width=10><pre>split
+    pusher: C2
+    popper1: C1
+    popper2: Interpreter
+</pre></td>
+<td nowrap valign=top width=10><pre>    pusher: package group free, core group free
+    popper1: package group free, core group free
+    popper2: package group free, core group free
+</pre></td>
+<td        valign=top width=10>
+<pre>[-XX:+StressLCM, -XX:+StressGCM, -XX:+StressIGVN, -XX:+StressCCP, -XX:StressSeed=194884414]</pre>
+</td>
+<td align='center' bgColor='green '>OK</td>
+<td align='right' width='33.333333333333336%' bgColor=#00ff00>4757861</td>
+<td align='right' width='33.333333333333336%' bgColor=#00ff00>23138085</td>
+<td align='right' width='33.333333333333336%' bgColor=#00ff00>2279305</td>
+</tr>
+<tr>
+<td nowrap valign=top width=10><pre>split
+    pusher: C2
+    popper1: C1
+    popper2: Interpreter
+</pre></td>
+<td nowrap valign=top width=10><pre>    pusher: package group free, core group free
+    popper1: package group free, core group free
+    popper2: package group free, core group free
+</pre></td>
+<td        valign=top width=10>
+<pre>[-XX:+StressLCM, -XX:+StressGCM, -XX:+StressIGVN, -XX:+StressCCP, -XX:StressSeed=2010327168]</pre>
+</td>
+<td align='center' bgColor='green '>OK</td>
+<td align='right' width='33.333333333333336%' bgColor=#00ff00>4422018</td>
+<td align='right' width='33.333333333333336%' bgColor=#00ff00>21424178</td>
+<td align='right' width='33.333333333333336%' bgColor=#00ff00>2199135</td>
+</tr>
+<tr>
+<td nowrap valign=top width=10><pre>split
+    pusher: Interpreter
+    popper1: C2
+    popper2: Interpreter
+</pre></td>
+<td nowrap valign=top width=10><pre>    pusher: package group free, core group free
+    popper1: package group free, core group free
+    popper2: package group free, core group free
+</pre></td>
+<td        valign=top width=10>
+</td>
+<td align='center' bgColor='green '>OK</td>
+<td align='right' width='33.333333333333336%' bgColor=#00ff00>1690087</td>
+<td align='right' width='33.333333333333336%' bgColor=#00ff00>16802133</td>
+<td align='right' width='33.333333333333336%' bgColor=#00ff00>11857111</td>
+</tr>
+<tr>
+<td nowrap valign=top width=10><pre>split
+    pusher: Interpreter
+    popper1: C2
+    popper2: Interpreter
+</pre></td>
+<td nowrap valign=top width=10><pre>    pusher: package group free, core group free
+    popper1: package group free, core group free
+    popper2: package group free, core group free
+</pre></td>
+<td        valign=top width=10>
+<pre>[-XX:+StressLCM, -XX:+StressGCM, -XX:+StressIGVN, -XX:+StressCCP, -XX:StressSeed=1924201352]</pre>
+</td>
+<td align='center' bgColor='green '>OK</td>
+<td align='right' width='33.333333333333336%' bgColor=#00ff00>1788027</td>
+<td align='right' width='33.333333333333336%' bgColor=#00ff00>14508693</td>
+<td align='right' width='33.333333333333336%' bgColor=#00ff00>6946051</td>
+</tr>
+<tr>
+<td nowrap valign=top width=10><pre>split
+    pusher: Interpreter
+    popper1: C2
+    popper2: Interpreter
+</pre></td>
+<td nowrap valign=top width=10><pre>    pusher: package group free, core group free
+    popper1: package group free, core group free
+    popper2: package group free, core group free
+</pre></td>
+<td        valign=top width=10>
+<pre>[-XX:+StressLCM, -XX:+StressGCM, -XX:+StressIGVN, -XX:+StressCCP, -XX:StressSeed=510524554]</pre>
+</td>
+<td align='center' bgColor='green '>OK</td>
+<td align='right' width='33.333333333333336%' bgColor=#00ff00>2181191</td>
+<td align='right' width='33.333333333333336%' bgColor=#00ff00>15465375</td>
+<td align='right' width='33.333333333333336%' bgColor=#00ff00>9856045</td>
+</tr>
+<tr>
+<td nowrap valign=top width=10><pre>split
+    pusher: Interpreter
+    popper1: C2
+    popper2: Interpreter
+</pre></td>
+<td nowrap valign=top width=10><pre>    pusher: package group free, core group free
+    popper1: package group free, core group free
+    popper2: package group free, core group free
+</pre></td>
+<td        valign=top width=10>
+<pre>[-XX:+StressLCM, -XX:+StressGCM, -XX:+StressIGVN, -XX:+StressCCP, -XX:StressSeed=727417160]</pre>
+</td>
+<td align='center' bgColor='green '>OK</td>
+<td align='right' width='33.333333333333336%' bgColor=#00ff00>1972252</td>
+<td align='right' width='33.333333333333336%' bgColor=#00ff00>16114312</td>
+<td align='right' width='33.333333333333336%' bgColor=#00ff00>11566447</td>
+</tr>
+<tr>
+<td nowrap valign=top width=10><pre>split
+    pusher: Interpreter
+    popper1: C2
+    popper2: Interpreter
+</pre></td>
+<td nowrap valign=top width=10><pre>    pusher: package group free, core group free
+    popper1: package group free, core group free
+    popper2: package group free, core group free
+</pre></td>
+<td        valign=top width=10>
+<pre>[-XX:+StressLCM, -XX:+StressGCM, -XX:+StressIGVN, -XX:+StressCCP, -XX:StressSeed=821187209]</pre>
+</td>
+<td align='center' bgColor='green '>OK</td>
+<td align='right' width='33.333333333333336%' bgColor=#00ff00>1902789</td>
+<td align='right' width='33.333333333333336%' bgColor=#00ff00>14754952</td>
+<td align='right' width='33.333333333333336%' bgColor=#00ff00>7742150</td>
+</tr>
+<tr>
+<td nowrap valign=top width=10><pre>split
+    pusher: Interpreter
+    popper1: C2
+    popper2: Interpreter
+</pre></td>
+<td nowrap valign=top width=10><pre>    pusher: package group free, core group free
+    popper1: package group free, core group free
+    popper2: package group free, core group free
+</pre></td>
+<td        valign=top width=10>
+<pre>[-XX:+StressLCM, -XX:+StressGCM, -XX:+StressIGVN, -XX:+StressCCP, -XX:StressSeed=862442536]</pre>
+</td>
+<td align='center' bgColor='green '>OK</td>
+<td align='right' width='33.333333333333336%' bgColor=#00ff00>1816400</td>
+<td align='right' width='33.333333333333336%' bgColor=#00ff00>14679336</td>
+<td align='right' width='33.333333333333336%' bgColor=#00ff00>8119195</td>
+</tr>
+<tr>
+<td nowrap valign=top width=10><pre>split
+    pusher: C1
+    popper1: C2
+    popper2: Interpreter
+</pre></td>
+<td nowrap valign=top width=10><pre>    pusher: package group free, core group free
+    popper1: package group free, core group free
+    popper2: package group free, core group free
+</pre></td>
+<td        valign=top width=10>
+</td>
+<td align='center' bgColor='green '>OK</td>
+<td align='right' width='33.333333333333336%' bgColor=#00ff00>4166103</td>
+<td align='right' width='33.333333333333336%' bgColor=#00ff00>22096824</td>
+<td align='right' width='33.333333333333336%' bgColor=#00ff00>3728004</td>
+</tr>
+<tr>
+<td nowrap valign=top width=10><pre>split
+    pusher: C1
+    popper1: C2
+    popper2: Interpreter
+</pre></td>
+<td nowrap valign=top width=10><pre>    pusher: package group free, core group free
+    popper1: package group free, core group free
+    popper2: package group free, core group free
+</pre></td>
+<td        valign=top width=10>
+<pre>[-XX:+StressLCM, -XX:+StressGCM, -XX:+StressIGVN, -XX:+StressCCP, -XX:StressSeed=1555711090]</pre>
+</td>
+<td align='center' bgColor='green '>OK</td>
+<td align='right' width='33.333333333333336%' bgColor=#00ff00>4672619</td>
+<td align='right' width='33.333333333333336%' bgColor=#00ff00>22547029</td>
+<td align='right' width='33.333333333333336%' bgColor=#00ff00>3641683</td>
+</tr>
+<tr>
+<td nowrap valign=top width=10><pre>split
+    pusher: C1
+    popper1: C2
+    popper2: Interpreter
+</pre></td>
+<td nowrap valign=top width=10><pre>    pusher: package group free, core group free
+    popper1: package group free, core group free
+    popper2: package group free, core group free
+</pre></td>
+<td        valign=top width=10>
+<pre>[-XX:+StressLCM, -XX:+StressGCM, -XX:+StressIGVN, -XX:+StressCCP, -XX:StressSeed=1651065705]</pre>
+</td>
+<td align='center' bgColor='green '>OK</td>
+<td align='right' width='33.333333333333336%' bgColor=#00ff00>4530364</td>
+<td align='right' width='33.333333333333336%' bgColor=#00ff00>21623549</td>
+<td align='right' width='33.333333333333336%' bgColor=#00ff00>3069018</td>
+</tr>
+<tr>
+<td nowrap valign=top width=10><pre>split
+    pusher: C1
+    popper1: C2
+    popper2: Interpreter
+</pre></td>
+<td nowrap valign=top width=10><pre>    pusher: package group free, core group free
+    popper1: package group free, core group free
+    popper2: package group free, core group free
+</pre></td>
+<td        valign=top width=10>
+<pre>[-XX:+StressLCM, -XX:+StressGCM, -XX:+StressIGVN, -XX:+StressCCP, -XX:StressSeed=175551242]</pre>
+</td>
+<td align='center' bgColor='green '>OK</td>
+<td align='right' width='33.333333333333336%' bgColor=#00ff00>4192449</td>
+<td align='right' width='33.333333333333336%' bgColor=#00ff00>19956295</td>
+<td align='right' width='33.333333333333336%' bgColor=#00ff00>2954507</td>
+</tr>
+<tr>
+<td nowrap valign=top width=10><pre>split
+    pusher: C1
+    popper1: C2
+    popper2: Interpreter
+</pre></td>
+<td nowrap valign=top width=10><pre>    pusher: package group free, core group free
+    popper1: package group free, core group free
+    popper2: package group free, core group free
+</pre></td>
+<td        valign=top width=10>
+<pre>[-XX:+StressLCM, -XX:+StressGCM, -XX:+StressIGVN, -XX:+StressCCP, -XX:StressSeed=1761145668]</pre>
+</td>
+<td align='center' bgColor='green '>OK</td>
+<td align='right' width='33.333333333333336%' bgColor=#00ff00>4799738</td>
+<td align='right' width='33.333333333333336%' bgColor=#00ff00>24296705</td>
+<td align='right' width='33.333333333333336%' bgColor=#00ff00>4283928</td>
+</tr>
+<tr>
+<td nowrap valign=top width=10><pre>split
+    pusher: C1
+    popper1: C2
+    popper2: Interpreter
+</pre></td>
+<td nowrap valign=top width=10><pre>    pusher: package group free, core group free
+    popper1: package group free, core group free
+    popper2: package group free, core group free
+</pre></td>
+<td        valign=top width=10>
+<pre>[-XX:+StressLCM, -XX:+StressGCM, -XX:+StressIGVN, -XX:+StressCCP, -XX:StressSeed=597440127]</pre>
+</td>
+<td align='center' bgColor='green '>OK</td>
+<td align='right' width='33.333333333333336%' bgColor=#00ff00>3833242</td>
+<td align='right' width='33.333333333333336%' bgColor=#00ff00>17057530</td>
+<td align='right' width='33.333333333333336%' bgColor=#00ff00>2925439</td>
+</tr>
+<tr>
+<td nowrap valign=top width=10><pre>split
+    pusher: C2
+    popper1: C2
+    popper2: Interpreter
+</pre></td>
+<td nowrap valign=top width=10><pre>    pusher: package group free, core group free
+    popper1: package group free, core group free
+    popper2: package group free, core group free
+</pre></td>
+<td        valign=top width=10>
+</td>
+<td align='center' bgColor='green '>OK</td>
+<td align='right' width='33.333333333333336%' bgColor=#00ff00>4237870</td>
+<td align='right' width='33.333333333333336%' bgColor=#00ff00>20048135</td>
+<td align='right' width='33.333333333333336%' bgColor=#00ff00>3032286</td>
+</tr>
+<tr>
+<td nowrap valign=top width=10><pre>split
+    pusher: C2
+    popper1: C2
+    popper2: Interpreter
+</pre></td>
+<td nowrap valign=top width=10><pre>    pusher: package group free, core group free
+    popper1: package group free, core group free
+    popper2: package group free, core group free
+</pre></td>
+<td        valign=top width=10>
+<pre>[-XX:+StressLCM, -XX:+StressGCM, -XX:+StressIGVN, -XX:+StressCCP, -XX:StressSeed=1387856205]</pre>
+</td>
+<td align='center' bgColor='green '>OK</td>
+<td align='right' width='33.333333333333336%' bgColor=#00ff00>4805071</td>
+<td align='right' width='33.333333333333336%' bgColor=#00ff00>25755999</td>
+<td align='right' width='33.333333333333336%' bgColor=#00ff00>4068581</td>
+</tr>
+<tr>
+<td nowrap valign=top width=10><pre>split
+    pusher: C2
+    popper1: C2
+    popper2: Interpreter
+</pre></td>
+<td nowrap valign=top width=10><pre>    pusher: package group free, core group free
+    popper1: package group free, core group free
+    popper2: package group free, core group free
+</pre></td>
+<td        valign=top width=10>
+<pre>[-XX:+StressLCM, -XX:+StressGCM, -XX:+StressIGVN, -XX:+StressCCP, -XX:StressSeed=1425721581]</pre>
+</td>
+<td align='center' bgColor='green '>OK</td>
+<td align='right' width='33.333333333333336%' bgColor=#00ff00>4418852</td>
+<td align='right' width='33.333333333333336%' bgColor=#00ff00>23108175</td>
+<td align='right' width='33.333333333333336%' bgColor=#00ff00>4214944</td>
+</tr>
+<tr>
+<td nowrap valign=top width=10><pre>split
+    pusher: C2
+    popper1: C2
+    popper2: Interpreter
+</pre></td>
+<td nowrap valign=top width=10><pre>    pusher: package group free, core group free
+    popper1: package group free, core group free
+    popper2: package group free, core group free
+</pre></td>
+<td        valign=top width=10>
+<pre>[-XX:+StressLCM, -XX:+StressGCM, -XX:+StressIGVN, -XX:+StressCCP, -XX:StressSeed=161672858]</pre>
+</td>
+<td align='center' bgColor='green '>OK</td>
+<td align='right' width='33.333333333333336%' bgColor=#00ff00>4593369</td>
+<td align='right' width='33.333333333333336%' bgColor=#00ff00>27471758</td>
+<td align='right' width='33.333333333333336%' bgColor=#00ff00>3987884</td>
+</tr>
+<tr>
+<td nowrap valign=top width=10><pre>split
+    pusher: C2
+    popper1: C2
+    popper2: Interpreter
+</pre></td>
+<td nowrap valign=top width=10><pre>    pusher: package group free, core group free
+    popper1: package group free, core group free
+    popper2: package group free, core group free
+</pre></td>
+<td        valign=top width=10>
+<pre>[-XX:+StressLCM, -XX:+StressGCM, -XX:+StressIGVN, -XX:+StressCCP, -XX:StressSeed=1720874720]</pre>
+</td>
+<td align='center' bgColor='green '>OK</td>
+<td align='right' width='33.333333333333336%' bgColor=#00ff00>4239563</td>
+<td align='right' width='33.333333333333336%' bgColor=#00ff00>24512709</td>
+<td align='right' width='33.333333333333336%' bgColor=#00ff00>3788419</td>
+</tr>
+<tr>
+<td nowrap valign=top width=10><pre>split
+    pusher: C2
+    popper1: C2
+    popper2: Interpreter
+</pre></td>
+<td nowrap valign=top width=10><pre>    pusher: package group free, core group free
+    popper1: package group free, core group free
+    popper2: package group free, core group free
+</pre></td>
+<td        valign=top width=10>
+<pre>[-XX:+StressLCM, -XX:+StressGCM, -XX:+StressIGVN, -XX:+StressCCP, -XX:StressSeed=308646889]</pre>
+</td>
+<td align='center' bgColor='green '>OK</td>
+<td align='right' width='33.333333333333336%' bgColor=#00ff00>3990038</td>
+<td align='right' width='33.333333333333336%' bgColor=#00ff00>19112178</td>
+<td align='right' width='33.333333333333336%' bgColor=#00ff00>3007755</td>
+</tr>
+<tr>
+<td nowrap valign=top width=10><pre>split
+    pusher: Interpreter
+    popper1: Interpreter
+    popper2: C1
+</pre></td>
+<td nowrap valign=top width=10><pre>    pusher: package group free, core group free
+    popper1: package group free, core group free
+    popper2: package group free, core group free
+</pre></td>
+<td        valign=top width=10>
+</td>
+<td align='center' bgColor='green '>OK</td>
+<td align='right' width='33.333333333333336%' bgColor=#00ff00>19612149</td>
+<td align='right' width='33.333333333333336%' bgColor=#00ff00>1221486</td>
+<td align='right' width='33.333333333333336%' bgColor=#00ff00>8307376</td>
+</tr>
+<tr>
+<td nowrap valign=top width=10><pre>split
+    pusher: C1
+    popper1: Interpreter
+    popper2: C1
+</pre></td>
+<td nowrap valign=top width=10><pre>    pusher: package group free, core group free
+    popper1: package group free, core group free
+    popper2: package group free, core group free
+</pre></td>
+<td        valign=top width=10>
+</td>
+<td align='center' bgColor='green '>OK</td>
+<td align='right' width='33.333333333333336%' bgColor=#00ff00>19550720</td>
+<td align='right' width='33.333333333333336%' bgColor=#00ff00>5111714</td>
+<td align='right' width='33.333333333333336%' bgColor=#00ff00>2256497</td>
+</tr>
+<tr>
+<td nowrap valign=top width=10><pre>split
+    pusher: C2
+    popper1: Interpreter
+    popper2: C1
+</pre></td>
+<td nowrap valign=top width=10><pre>    pusher: package group free, core group free
+    popper1: package group free, core group free
+    popper2: package group free, core group free
+</pre></td>
+<td        valign=top width=10>
+</td>
+<td align='center' bgColor='green '>OK</td>
+<td align='right' width='33.333333333333336%' bgColor=#00ff00>18190327</td>
+<td align='right' width='33.333333333333336%' bgColor=#00ff00>5594664</td>
+<td align='right' width='33.333333333333336%' bgColor=#00ff00>2427380</td>
+</tr>
+<tr>
+<td nowrap valign=top width=10><pre>split
+    pusher: C2
+    popper1: Interpreter
+    popper2: C1
+</pre></td>
+<td nowrap valign=top width=10><pre>    pusher: package group free, core group free
+    popper1: package group free, core group free
+    popper2: package group free, core group free
+</pre></td>
+<td        valign=top width=10>
+<pre>[-XX:+StressLCM, -XX:+StressGCM, -XX:+StressIGVN, -XX:+StressCCP, -XX:StressSeed=1253709666]</pre>
+</td>
+<td align='center' bgColor='green '>OK</td>
+<td align='right' width='33.333333333333336%' bgColor=#00ff00>21441284</td>
+<td align='right' width='33.333333333333336%' bgColor=#00ff00>5112609</td>
+<td align='right' width='33.333333333333336%' bgColor=#00ff00>2433518</td>
+</tr>
+<tr>
+<td nowrap valign=top width=10><pre>split
+    pusher: C2
+    popper1: Interpreter
+    popper2: C1
+</pre></td>
+<td nowrap valign=top width=10><pre>    pusher: package group free, core group free
+    popper1: package group free, core group free
+    popper2: package group free, core group free
+</pre></td>
+<td        valign=top width=10>
+<pre>[-XX:+StressLCM, -XX:+StressGCM, -XX:+StressIGVN, -XX:+StressCCP, -XX:StressSeed=1363363378]</pre>
+</td>
+<td align='center' bgColor='green '>OK</td>
+<td align='right' width='33.333333333333336%' bgColor=#00ff00>14966490</td>
+<td align='right' width='33.333333333333336%' bgColor=#00ff00>5410207</td>
+<td align='right' width='33.333333333333336%' bgColor=#00ff00>1964954</td>
+</tr>
+<tr>
+<td nowrap valign=top width=10><pre>split
+    pusher: C2
+    popper1: Interpreter
+    popper2: C1
+</pre></td>
+<td nowrap valign=top width=10><pre>    pusher: package group free, core group free
+    popper1: package group free, core group free
+    popper2: package group free, core group free
+</pre></td>
+<td        valign=top width=10>
+<pre>[-XX:+StressLCM, -XX:+StressGCM, -XX:+StressIGVN, -XX:+StressCCP, -XX:StressSeed=278406602]</pre>
+</td>
+<td align='center' bgColor='green '>OK</td>
+<td align='right' width='33.333333333333336%' bgColor=#00ff00>21495807</td>
+<td align='right' width='33.333333333333336%' bgColor=#00ff00>4853406</td>
+<td align='right' width='33.333333333333336%' bgColor=#00ff00>2658678</td>
+</tr>
+<tr>
+<td nowrap valign=top width=10><pre>split
+    pusher: C2
+    popper1: Interpreter
+    popper2: C1
+</pre></td>
+<td nowrap valign=top width=10><pre>    pusher: package group free, core group free
+    popper1: package group free, core group free
+    popper2: package group free, core group free
+</pre></td>
+<td        valign=top width=10>
+<pre>[-XX:+StressLCM, -XX:+StressGCM, -XX:+StressIGVN, -XX:+StressCCP, -XX:StressSeed=542756924]</pre>
+</td>
+<td align='center' bgColor='green '>OK</td>
+<td align='right' width='33.333333333333336%' bgColor=#00ff00>22312982</td>
+<td align='right' width='33.333333333333336%' bgColor=#00ff00>5328360</td>
+<td align='right' width='33.333333333333336%' bgColor=#00ff00>2677269</td>
+</tr>
+<tr>
+<td nowrap valign=top width=10><pre>split
+    pusher: C2
+    popper1: Interpreter
+    popper2: C1
+</pre></td>
+<td nowrap valign=top width=10><pre>    pusher: package group free, core group free
+    popper1: package group free, core group free
+    popper2: package group free, core group free
+</pre></td>
+<td        valign=top width=10>
+<pre>[-XX:+StressLCM, -XX:+StressGCM, -XX:+StressIGVN, -XX:+StressCCP, -XX:StressSeed=864614874]</pre>
+</td>
+<td align='center' bgColor='green '>OK</td>
+<td align='right' width='33.333333333333336%' bgColor=#00ff00>23627215</td>
+<td align='right' width='33.333333333333336%' bgColor=#00ff00>4980342</td>
+<td align='right' width='33.333333333333336%' bgColor=#00ff00>2632654</td>
+</tr>
+<tr>
+<td nowrap valign=top width=10><pre>split
+    pusher: Interpreter
+    popper1: C1
+    popper2: C1
+</pre></td>
+<td nowrap valign=top width=10><pre>    pusher: package group free, core group free
+    popper1: package group free, core group free
+    popper2: package group free, core group free
+</pre></td>
+<td        valign=top width=10>
+</td>
+<td align='center' bgColor='green '>OK</td>
+<td align='right' width='33.333333333333336%' bgColor=#00ff00>3259989</td>
+<td align='right' width='33.333333333333336%' bgColor=#00ff00>3513839</td>
+<td align='right' width='33.333333333333336%' bgColor=#00ff00>33375183</td>
+</tr>
+<tr>
+<td nowrap valign=top width=10><pre>split
+    pusher: C1
+    popper1: C1
+    popper2: C1
+</pre></td>
+<td nowrap valign=top width=10><pre>    pusher: package group free, core group free
+    popper1: package group free, core group free
+    popper2: package group free, core group free
+</pre></td>
+<td        valign=top width=10>
+</td>
+<td align='center' bgColor='green '>OK</td>
+<td align='right' width='33.333333333333336%' bgColor=#00ff00>14231071</td>
+<td align='right' width='33.333333333333336%' bgColor=#00ff00>16502126</td>
+<td align='right' width='33.333333333333336%' bgColor=#00ff00>27683974</td>
+</tr>
+<tr>
+<td nowrap valign=top width=10><pre>split
+    pusher: C2
+    popper1: C1
+    popper2: C1
+</pre></td>
+<td nowrap valign=top width=10><pre>    pusher: package group free, core group free
+    popper1: package group free, core group free
+    popper2: package group free, core group free
+</pre></td>
+<td        valign=top width=10>
+</td>
+<td align='center' bgColor='green '>OK</td>
+<td align='right' width='33.333333333333336%' bgColor=#00ff00>15250226</td>
+<td align='right' width='33.333333333333336%' bgColor=#00ff00>16775772</td>
+<td align='right' width='33.333333333333336%' bgColor=#00ff00>28449413</td>
+</tr>
+<tr>
+<td nowrap valign=top width=10><pre>split
+    pusher: C2
+    popper1: C1
+    popper2: C1
+</pre></td>
+<td nowrap valign=top width=10><pre>    pusher: package group free, core group free
+    popper1: package group free, core group free
+    popper2: package group free, core group free
+</pre></td>
+<td        valign=top width=10>
+<pre>[-XX:+StressLCM, -XX:+StressGCM, -XX:+StressIGVN, -XX:+StressCCP, -XX:StressSeed=1346917693]</pre>
+</td>
+<td align='center' bgColor='green '>OK</td>
+<td align='right' width='33.333333333333336%' bgColor=#00ff00>9891460</td>
+<td align='right' width='33.333333333333336%' bgColor=#00ff00>13146917</td>
+<td align='right' width='33.333333333333336%' bgColor=#00ff00>19117674</td>
+</tr>
+<tr>
+<td nowrap valign=top width=10><pre>split
+    pusher: C2
+    popper1: C1
+    popper2: C1
+</pre></td>
+<td nowrap valign=top width=10><pre>    pusher: package group free, core group free
+    popper1: package group free, core group free
+    popper2: package group free, core group free
+</pre></td>
+<td        valign=top width=10>
+<pre>[-XX:+StressLCM, -XX:+StressGCM, -XX:+StressIGVN, -XX:+StressCCP, -XX:StressSeed=1621040336]</pre>
+</td>
+<td align='center' bgColor='green '>OK</td>
+<td align='right' width='33.333333333333336%' bgColor=#00ff00>10231963</td>
+<td align='right' width='33.333333333333336%' bgColor=#00ff00>15043795</td>
+<td align='right' width='33.333333333333336%' bgColor=#00ff00>20955813</td>
+</tr>
+<tr>
+<td nowrap valign=top width=10><pre>split
+    pusher: C2
+    popper1: C1
+    popper2: C1
+</pre></td>
+<td nowrap valign=top width=10><pre>    pusher: package group free, core group free
+    popper1: package group free, core group free
+    popper2: package group free, core group free
+</pre></td>
+<td        valign=top width=10>
+<pre>[-XX:+StressLCM, -XX:+StressGCM, -XX:+StressIGVN, -XX:+StressCCP, -XX:StressSeed=187078398]</pre>
+</td>
+<td align='center' bgColor='green '>OK</td>
+<td align='right' width='33.333333333333336%' bgColor=#00ff00>10301927</td>
+<td align='right' width='33.333333333333336%' bgColor=#00ff00>12911411</td>
+<td align='right' width='33.333333333333336%' bgColor=#00ff00>19301113</td>
+</tr>
+<tr>
+<td nowrap valign=top width=10><pre>split
+    pusher: C2
+    popper1: C1
+    popper2: C1
+</pre></td>
+<td nowrap valign=top width=10><pre>    pusher: package group free, core group free
+    popper1: package group free, core group free
+    popper2: package group free, core group free
+</pre></td>
+<td        valign=top width=10>
+<pre>[-XX:+StressLCM, -XX:+StressGCM, -XX:+StressIGVN, -XX:+StressCCP, -XX:StressSeed=2041928414]</pre>
+</td>
+<td align='center' bgColor='green '>OK</td>
+<td align='right' width='33.333333333333336%' bgColor=#00ff00>10377560</td>
+<td align='right' width='33.333333333333336%' bgColor=#00ff00>13108643</td>
+<td align='right' width='33.333333333333336%' bgColor=#00ff00>18772248</td>
+</tr>
+<tr>
+<td nowrap valign=top width=10><pre>split
+    pusher: C2
+    popper1: C1
+    popper2: C1
+</pre></td>
+<td nowrap valign=top width=10><pre>    pusher: package group free, core group free
+    popper1: package group free, core group free
+    popper2: package group free, core group free
+</pre></td>
+<td        valign=top width=10>
+<pre>[-XX:+StressLCM, -XX:+StressGCM, -XX:+StressIGVN, -XX:+StressCCP, -XX:StressSeed=544022664]</pre>
+</td>
+<td align='center' bgColor='green '>OK</td>
+<td align='right' width='33.333333333333336%' bgColor=#00ff00>9444392</td>
+<td align='right' width='33.333333333333336%' bgColor=#00ff00>13363222</td>
+<td align='right' width='33.333333333333336%' bgColor=#00ff00>18191317</td>
+</tr>
+<tr>
+<td nowrap valign=top width=10><pre>split
+    pusher: Interpreter
+    popper1: C2
+    popper2: C1
+</pre></td>
+<td nowrap valign=top width=10><pre>    pusher: package group free, core group free
+    popper1: package group free, core group free
+    popper2: package group free, core group free
+</pre></td>
+<td        valign=top width=10>
+</td>
+<td align='center' bgColor='green '>OK</td>
+<td align='right' width='33.333333333333336%' bgColor=#00ff00>3343191</td>
+<td align='right' width='33.333333333333336%' bgColor=#00ff00>2850783</td>
+<td align='right' width='33.333333333333336%' bgColor=#00ff00>34405597</td>
+</tr>
+<tr>
+<td nowrap valign=top width=10><pre>split
+    pusher: Interpreter
+    popper1: C2
+    popper2: C1
+</pre></td>
+<td nowrap valign=top width=10><pre>    pusher: package group free, core group free
+    popper1: package group free, core group free
+    popper2: package group free, core group free
+</pre></td>
+<td        valign=top width=10>
+<pre>[-XX:+StressLCM, -XX:+StressGCM, -XX:+StressIGVN, -XX:+StressCCP, -XX:StressSeed=1086233835]</pre>
+</td>
+<td align='center' bgColor='green '>OK</td>
+<td align='right' width='33.333333333333336%' bgColor=#00ff00>3315840</td>
+<td align='right' width='33.333333333333336%' bgColor=#00ff00>2837301</td>
+<td align='right' width='33.333333333333336%' bgColor=#00ff00>33227870</td>
+</tr>
+<tr>
+<td nowrap valign=top width=10><pre>split
+    pusher: Interpreter
+    popper1: C2
+    popper2: C1
+</pre></td>
+<td nowrap valign=top width=10><pre>    pusher: package group free, core group free
+    popper1: package group free, core group free
+    popper2: package group free, core group free
+</pre></td>
+<td        valign=top width=10>
+<pre>[-XX:+StressLCM, -XX:+StressGCM, -XX:+StressIGVN, -XX:+StressCCP, -XX:StressSeed=1090771216]</pre>
+</td>
+<td align='center' bgColor='green '>OK</td>
+<td align='right' width='33.333333333333336%' bgColor=#00ff00>3609690</td>
+<td align='right' width='33.333333333333336%' bgColor=#00ff00>3159804</td>
+<td align='right' width='33.333333333333336%' bgColor=#00ff00>34976957</td>
+</tr>
+<tr>
+<td nowrap valign=top width=10><pre>split
+    pusher: Interpreter
+    popper1: C2
+    popper2: C1
+</pre></td>
+<td nowrap valign=top width=10><pre>    pusher: package group free, core group free
+    popper1: package group free, core group free
+    popper2: package group free, core group free
+</pre></td>
+<td        valign=top width=10>
+<pre>[-XX:+StressLCM, -XX:+StressGCM, -XX:+StressIGVN, -XX:+StressCCP, -XX:StressSeed=279423587]</pre>
+</td>
+<td align='center' bgColor='green '>OK</td>
+<td align='right' width='33.333333333333336%' bgColor=#00ff00>3638136</td>
+<td align='right' width='33.333333333333336%' bgColor=#00ff00>2886162</td>
+<td align='right' width='33.333333333333336%' bgColor=#00ff00>29999753</td>
+</tr>
+<tr>
+<td nowrap valign=top width=10><pre>split
+    pusher: Interpreter
+    popper1: C2
+    popper2: C1
+</pre></td>
+<td nowrap valign=top width=10><pre>    pusher: package group free, core group free
+    popper1: package group free, core group free
+    popper2: package group free, core group free
+</pre></td>
+<td        valign=top width=10>
+<pre>[-XX:+StressLCM, -XX:+StressGCM, -XX:+StressIGVN, -XX:+StressCCP, -XX:StressSeed=949246958]</pre>
+</td>
+<td align='center' bgColor='green '>OK</td>
+<td align='right' width='33.333333333333336%' bgColor=#00ff00>3313247</td>
+<td align='right' width='33.333333333333336%' bgColor=#00ff00>3120114</td>
+<td align='right' width='33.333333333333336%' bgColor=#00ff00>27069890</td>
+</tr>
+<tr>
+<td nowrap valign=top width=10><pre>split
+    pusher: Interpreter
+    popper1: C2
+    popper2: C1
+</pre></td>
+<td nowrap valign=top width=10><pre>    pusher: package group free, core group free
+    popper1: package group free, core group free
+    popper2: package group free, core group free
+</pre></td>
+<td        valign=top width=10>
+<pre>[-XX:+StressLCM, -XX:+StressGCM, -XX:+StressIGVN, -XX:+StressCCP, -XX:StressSeed=963548564]</pre>
+</td>
+<td align='center' bgColor='green '>OK</td>
+<td align='right' width='33.333333333333336%' bgColor=#00ff00>3545185</td>
+<td align='right' width='33.333333333333336%' bgColor=#00ff00>3127693</td>
+<td align='right' width='33.333333333333336%' bgColor=#00ff00>31714853</td>
+</tr>
+<tr>
+<td nowrap valign=top width=10><pre>split
+    pusher: C1
+    popper1: C2
+    popper2: C1
+</pre></td>
+<td nowrap valign=top width=10><pre>    pusher: package group free, core group free
+    popper1: package group free, core group free
+    popper2: package group free, core group free
+</pre></td>
+<td        valign=top width=10>
+</td>
+<td align='center' bgColor='green '>OK</td>
+<td align='right' width='33.333333333333336%' bgColor=#00ff00>13723620</td>
+<td align='right' width='33.333333333333336%' bgColor=#00ff00>14211899</td>
+<td align='right' width='33.333333333333336%' bgColor=#00ff00>23887092</td>
+</tr>
+<tr>
+<td nowrap valign=top width=10><pre>split
+    pusher: C1
+    popper1: C2
+    popper2: C1
+</pre></td>
+<td nowrap valign=top width=10><pre>    pusher: package group free, core group free
+    popper1: package group free, core group free
+    popper2: package group free, core group free
+</pre></td>
+<td        valign=top width=10>
+<pre>[-XX:+StressLCM, -XX:+StressGCM, -XX:+StressIGVN, -XX:+StressCCP, -XX:StressSeed=1004004989]</pre>
+</td>
+<td align='center' bgColor='green '>OK</td>
+<td align='right' width='33.333333333333336%' bgColor=#00ff00>11784416</td>
+<td align='right' width='33.333333333333336%' bgColor=#00ff00>16514517</td>
+<td align='right' width='33.333333333333336%' bgColor=#00ff00>24332638</td>
+</tr>
+<tr>
+<td nowrap valign=top width=10><pre>split
+    pusher: C1
+    popper1: C2
+    popper2: C1
+</pre></td>
+<td nowrap valign=top width=10><pre>    pusher: package group free, core group free
+    popper1: package group free, core group free
+    popper2: package group free, core group free
+</pre></td>
+<td        valign=top width=10>
+<pre>[-XX:+StressLCM, -XX:+StressGCM, -XX:+StressIGVN, -XX:+StressCCP, -XX:StressSeed=1096508300]</pre>
+</td>
+<td align='center' bgColor='green '>OK</td>
+<td align='right' width='33.333333333333336%' bgColor=#00ff00>10641680</td>
+<td align='right' width='33.333333333333336%' bgColor=#00ff00>18484518</td>
+<td align='right' width='33.333333333333336%' bgColor=#00ff00>25522653</td>
+</tr>
+<tr>
+<td nowrap valign=top width=10><pre>split
+    pusher: C1
+    popper1: C2
+    popper2: C1
+</pre></td>
+<td nowrap valign=top width=10><pre>    pusher: package group free, core group free
+    popper1: package group free, core group free
+    popper2: package group free, core group free
+</pre></td>
+<td        valign=top width=10>
+<pre>[-XX:+StressLCM, -XX:+StressGCM, -XX:+StressIGVN, -XX:+StressCCP, -XX:StressSeed=1236731167]</pre>
+</td>
+<td align='center' bgColor='green '>OK</td>
+<td align='right' width='33.333333333333336%' bgColor=#00ff00>10152483</td>
+<td align='right' width='33.333333333333336%' bgColor=#00ff00>14454144</td>
+<td align='right' width='33.333333333333336%' bgColor=#00ff00>19996784</td>
+</tr>
+<tr>
+<td nowrap valign=top width=10><pre>split
+    pusher: C1
+    popper1: C2
+    popper2: C1
+</pre></td>
+<td nowrap valign=top width=10><pre>    pusher: package group free, core group free
+    popper1: package group free, core group free
+    popper2: package group free, core group free
+</pre></td>
+<td        valign=top width=10>
+<pre>[-XX:+StressLCM, -XX:+StressGCM, -XX:+StressIGVN, -XX:+StressCCP, -XX:StressSeed=1321360166]</pre>
+</td>
+<td align='center' bgColor='green '>OK</td>
+<td align='right' width='33.333333333333336%' bgColor=#00ff00>10065775</td>
+<td align='right' width='33.333333333333336%' bgColor=#00ff00>17534753</td>
+<td align='right' width='33.333333333333336%' bgColor=#00ff00>24283523</td>
+</tr>
+<tr>
+<td nowrap valign=top width=10><pre>split
+    pusher: C1
+    popper1: C2
+    popper2: C1
+</pre></td>
+<td nowrap valign=top width=10><pre>    pusher: package group free, core group free
+    popper1: package group free, core group free
+    popper2: package group free, core group free
+</pre></td>
+<td        valign=top width=10>
+<pre>[-XX:+StressLCM, -XX:+StressGCM, -XX:+StressIGVN, -XX:+StressCCP, -XX:StressSeed=706080334]</pre>
+</td>
+<td align='center' bgColor='green '>OK</td>
+<td align='right' width='33.333333333333336%' bgColor=#00ff00>10286951</td>
+<td align='right' width='33.333333333333336%' bgColor=#00ff00>13822448</td>
+<td align='right' width='33.333333333333336%' bgColor=#00ff00>19603132</td>
+</tr>
+<tr>
+<td nowrap valign=top width=10><pre>split
+    pusher: C2
+    popper1: C2
+    popper2: C1
+</pre></td>
+<td nowrap valign=top width=10><pre>    pusher: package group free, core group free
+    popper1: package group free, core group free
+    popper2: package group free, core group free
+</pre></td>
+<td        valign=top width=10>
+</td>
+<td align='center' bgColor='green '>OK</td>
+<td align='right' width='33.333333333333336%' bgColor=#00ff00>14199810</td>
+<td align='right' width='33.333333333333336%' bgColor=#00ff00>14200602</td>
+<td align='right' width='33.333333333333336%' bgColor=#00ff00>22633719</td>
+</tr>
+<tr>
+<td nowrap valign=top width=10><pre>split
+    pusher: C2
+    popper1: C2
+    popper2: C1
+</pre></td>
+<td nowrap valign=top width=10><pre>    pusher: package group free, core group free
+    popper1: package group free, core group free
+    popper2: package group free, core group free
+</pre></td>
+<td        valign=top width=10>
+<pre>[-XX:+StressLCM, -XX:+StressGCM, -XX:+StressIGVN, -XX:+StressCCP, -XX:StressSeed=356647996]</pre>
+</td>
+<td align='center' bgColor='green '>OK</td>
+<td align='right' width='33.333333333333336%' bgColor=#00ff00>8871398</td>
+<td align='right' width='33.333333333333336%' bgColor=#00ff00>13936010</td>
+<td align='right' width='33.333333333333336%' bgColor=#00ff00>17525923</td>
+</tr>
+<tr>
+<td nowrap valign=top width=10><pre>split
+    pusher: C2
+    popper1: C2
+    popper2: C1
+</pre></td>
+<td nowrap valign=top width=10><pre>    pusher: package group free, core group free
+    popper1: package group free, core group free
+    popper2: package group free, core group free
+</pre></td>
+<td        valign=top width=10>
+<pre>[-XX:+StressLCM, -XX:+StressGCM, -XX:+StressIGVN, -XX:+StressCCP, -XX:StressSeed=436735531]</pre>
+</td>
+<td align='center' bgColor='green '>OK</td>
+<td align='right' width='33.333333333333336%' bgColor=#00ff00>11844513</td>
+<td align='right' width='33.333333333333336%' bgColor=#00ff00>15258439</td>
+<td align='right' width='33.333333333333336%' bgColor=#00ff00>22303019</td>
+</tr>
+<tr>
+<td nowrap valign=top width=10><pre>split
+    pusher: C2
+    popper1: C2
+    popper2: C1
+</pre></td>
+<td nowrap valign=top width=10><pre>    pusher: package group free, core group free
+    popper1: package group free, core group free
+    popper2: package group free, core group free
+</pre></td>
+<td        valign=top width=10>
+<pre>[-XX:+StressLCM, -XX:+StressGCM, -XX:+StressIGVN, -XX:+StressCCP, -XX:StressSeed=476081933]</pre>
+</td>
+<td align='center' bgColor='green '>OK</td>
+<td align='right' width='33.333333333333336%' bgColor=#00ff00>9259647</td>
+<td align='right' width='33.333333333333336%' bgColor=#00ff00>13807501</td>
+<td align='right' width='33.333333333333336%' bgColor=#00ff00>17870343</td>
+</tr>
+<tr>
+<td nowrap valign=top width=10><pre>split
+    pusher: C2
+    popper1: C2
+    popper2: C1
+</pre></td>
+<td nowrap valign=top width=10><pre>    pusher: package group free, core group free
+    popper1: package group free, core group free
+    popper2: package group free, core group free
+</pre></td>
+<td        valign=top width=10>
+<pre>[-XX:+StressLCM, -XX:+StressGCM, -XX:+StressIGVN, -XX:+StressCCP, -XX:StressSeed=573741000]</pre>
+</td>
+<td align='center' bgColor='green '>OK</td>
+<td align='right' width='33.333333333333336%' bgColor=#00ff00>13976486</td>
+<td align='right' width='33.333333333333336%' bgColor=#00ff00>17978228</td>
+<td align='right' width='33.333333333333336%' bgColor=#00ff00>27537657</td>
+</tr>
+<tr>
+<td nowrap valign=top width=10><pre>split
+    pusher: C2
+    popper1: C2
+    popper2: C1
+</pre></td>
+<td nowrap valign=top width=10><pre>    pusher: package group free, core group free
+    popper1: package group free, core group free
+    popper2: package group free, core group free
+</pre></td>
+<td        valign=top width=10>
+<pre>[-XX:+StressLCM, -XX:+StressGCM, -XX:+StressIGVN, -XX:+StressCCP, -XX:StressSeed=833457800]</pre>
+</td>
+<td align='center' bgColor='green '>OK</td>
+<td align='right' width='33.333333333333336%' bgColor=#00ff00>10064447</td>
+<td align='right' width='33.333333333333336%' bgColor=#00ff00>17008253</td>
+<td align='right' width='33.333333333333336%' bgColor=#00ff00>22538071</td>
+</tr>
+<tr>
+<td nowrap valign=top width=10><pre>split
+    pusher: Interpreter
+    popper1: Interpreter
+    popper2: C2
+</pre></td>
+<td nowrap valign=top width=10><pre>    pusher: package group free, core group free
+    popper1: package group free, core group free
+    popper2: package group free, core group free
+</pre></td>
+<td        valign=top width=10>
+</td>
+<td align='center' bgColor='green '>OK</td>
+<td align='right' width='33.333333333333336%' bgColor=#00ff00>15545218</td>
+<td align='right' width='33.333333333333336%' bgColor=#00ff00>2179687</td>
+<td align='right' width='33.333333333333336%' bgColor=#00ff00>10791466</td>
+</tr>
+<tr>
+<td nowrap valign=top width=10><pre>split
+    pusher: Interpreter
+    popper1: Interpreter
+    popper2: C2
+</pre></td>
+<td nowrap valign=top width=10><pre>    pusher: package group free, core group free
+    popper1: package group free, core group free
+    popper2: package group free, core group free
+</pre></td>
+<td        valign=top width=10>
+<pre>[-XX:+StressLCM, -XX:+StressGCM, -XX:+StressIGVN, -XX:+StressCCP, -XX:StressSeed=1547607393]</pre>
+</td>
+<td align='center' bgColor='green '>OK</td>
+<td align='right' width='33.333333333333336%' bgColor=#00ff00>16165006</td>
+<td align='right' width='33.333333333333336%' bgColor=#00ff00>2533591</td>
+<td align='right' width='33.333333333333336%' bgColor=#00ff00>12254894</td>
+</tr>
+<tr>
+<td nowrap valign=top width=10><pre>split
+    pusher: Interpreter
+    popper1: Interpreter
+    popper2: C2
+</pre></td>
+<td nowrap valign=top width=10><pre>    pusher: package group free, core group free
+    popper1: package group free, core group free
+    popper2: package group free, core group free
+</pre></td>
+<td        valign=top width=10>
+<pre>[-XX:+StressLCM, -XX:+StressGCM, -XX:+StressIGVN, -XX:+StressCCP, -XX:StressSeed=1912400576]</pre>
+</td>
+<td align='center' bgColor='green '>OK</td>
+<td align='right' width='33.333333333333336%' bgColor=#00ff00>15001457</td>
+<td align='right' width='33.333333333333336%' bgColor=#00ff00>2217748</td>
+<td align='right' width='33.333333333333336%' bgColor=#00ff00>10897806</td>
+</tr>
+<tr>
+<td nowrap valign=top width=10><pre>split
+    pusher: Interpreter
+    popper1: Interpreter
+    popper2: C2
+</pre></td>
+<td nowrap valign=top width=10><pre>    pusher: package group free, core group free
+    popper1: package group free, core group free
+    popper2: package group free, core group free
+</pre></td>
+<td        valign=top width=10>
+<pre>[-XX:+StressLCM, -XX:+StressGCM, -XX:+StressIGVN, -XX:+StressCCP, -XX:StressSeed=426648076]</pre>
+</td>
+<td align='center' bgColor='green '>OK</td>
+<td align='right' width='33.333333333333336%' bgColor=#00ff00>15501397</td>
+<td align='right' width='33.333333333333336%' bgColor=#00ff00>1774154</td>
+<td align='right' width='33.333333333333336%' bgColor=#00ff00>8701300</td>
+</tr>
+<tr>
+<td nowrap valign=top width=10><pre>split
+    pusher: Interpreter
+    popper1: Interpreter
+    popper2: C2
+</pre></td>
+<td nowrap valign=top width=10><pre>    pusher: package group free, core group free
+    popper1: package group free, core group free
+    popper2: package group free, core group free
+</pre></td>
+<td        valign=top width=10>
+<pre>[-XX:+StressLCM, -XX:+StressGCM, -XX:+StressIGVN, -XX:+StressCCP, -XX:StressSeed=636927217]</pre>
+</td>
+<td align='center' bgColor='green '>OK</td>
+<td align='right' width='33.333333333333336%' bgColor=#00ff00>15514254</td>
+<td align='right' width='33.333333333333336%' bgColor=#00ff00>2273110</td>
+<td align='right' width='33.333333333333336%' bgColor=#00ff00>10585647</td>
+</tr>
+<tr>
+<td nowrap valign=top width=10><pre>split
+    pusher: Interpreter
+    popper1: Interpreter
+    popper2: C2
+</pre></td>
+<td nowrap valign=top width=10><pre>    pusher: package group free, core group free
+    popper1: package group free, core group free
+    popper2: package group free, core group free
+</pre></td>
+<td        valign=top width=10>
+<pre>[-XX:+StressLCM, -XX:+StressGCM, -XX:+StressIGVN, -XX:+StressCCP, -XX:StressSeed=671571352]</pre>
+</td>
+<td align='center' bgColor='green '>OK</td>
+<td align='right' width='33.333333333333336%' bgColor=#00ff00>15039794</td>
+<td align='right' width='33.333333333333336%' bgColor=#00ff00>2275560</td>
+<td align='right' width='33.333333333333336%' bgColor=#00ff00>10258937</td>
+</tr>
+<tr>
+<td nowrap valign=top width=10><pre>split
+    pusher: C1
+    popper1: Interpreter
+    popper2: C2
+</pre></td>
+<td nowrap valign=top width=10><pre>    pusher: package group free, core group free
+    popper1: package group free, core group free
+    popper2: package group free, core group free
+</pre></td>
+<td        valign=top width=10>
+</td>
+<td align='center' bgColor='green '>OK</td>
+<td align='right' width='33.333333333333336%' bgColor=#00ff00>23281876</td>
+<td align='right' width='33.333333333333336%' bgColor=#00ff00>5257491</td>
+<td align='right' width='33.333333333333336%' bgColor=#00ff00>4369964</td>
+</tr>
+<tr>
+<td nowrap valign=top width=10><pre>split
+    pusher: C1
+    popper1: Interpreter
+    popper2: C2
+</pre></td>
+<td nowrap valign=top width=10><pre>    pusher: package group free, core group free
+    popper1: package group free, core group free
+    popper2: package group free, core group free
+</pre></td>
+<td        valign=top width=10>
+<pre>[-XX:+StressLCM, -XX:+StressGCM, -XX:+StressIGVN, -XX:+StressCCP, -XX:StressSeed=1473561803]</pre>
+</td>
+<td align='center' bgColor='green '>OK</td>
+<td align='right' width='33.333333333333336%' bgColor=#00ff00>18069668</td>
+<td align='right' width='33.333333333333336%' bgColor=#00ff00>4278946</td>
+<td align='right' width='33.333333333333336%' bgColor=#00ff00>3034317</td>
+</tr>
+<tr>
+<td nowrap valign=top width=10><pre>split
+    pusher: C1
+    popper1: Interpreter
+    popper2: C2
+</pre></td>
+<td nowrap valign=top width=10><pre>    pusher: package group free, core group free
+    popper1: package group free, core group free
+    popper2: package group free, core group free
+</pre></td>
+<td        valign=top width=10>
+<pre>[-XX:+StressLCM, -XX:+StressGCM, -XX:+StressIGVN, -XX:+StressCCP, -XX:StressSeed=1560178500]</pre>
+</td>
+<td align='center' bgColor='green '>OK</td>
+<td align='right' width='33.333333333333336%' bgColor=#00ff00>24214621</td>
+<td align='right' width='33.333333333333336%' bgColor=#00ff00>4829365</td>
+<td align='right' width='33.333333333333336%' bgColor=#00ff00>3619585</td>
+</tr>
+<tr>
+<td nowrap valign=top width=10><pre>split
+    pusher: C1
+    popper1: Interpreter
+    popper2: C2
+</pre></td>
+<td nowrap valign=top width=10><pre>    pusher: package group free, core group free
+    popper1: package group free, core group free
+    popper2: package group free, core group free
+</pre></td>
+<td        valign=top width=10>
+<pre>[-XX:+StressLCM, -XX:+StressGCM, -XX:+StressIGVN, -XX:+StressCCP, -XX:StressSeed=2081324533]</pre>
+</td>
+<td align='center' bgColor='green '>OK</td>
+<td align='right' width='33.333333333333336%' bgColor=#00ff00>19572187</td>
+<td align='right' width='33.333333333333336%' bgColor=#00ff00>4191641</td>
+<td align='right' width='33.333333333333336%' bgColor=#00ff00>3493023</td>
+</tr>
+<tr>
+<td nowrap valign=top width=10><pre>split
+    pusher: C1
+    popper1: Interpreter
+    popper2: C2
+</pre></td>
+<td nowrap valign=top width=10><pre>    pusher: package group free, core group free
+    popper1: package group free, core group free
+    popper2: package group free, core group free
+</pre></td>
+<td        valign=top width=10>
+<pre>[-XX:+StressLCM, -XX:+StressGCM, -XX:+StressIGVN, -XX:+StressCCP, -XX:StressSeed=613002347]</pre>
+</td>
+<td align='center' bgColor='green '>OK</td>
+<td align='right' width='33.333333333333336%' bgColor=#00ff00>19067395</td>
+<td align='right' width='33.333333333333336%' bgColor=#00ff00>4492581</td>
+<td align='right' width='33.333333333333336%' bgColor=#00ff00>3256555</td>
+</tr>
+<tr>
+<td nowrap valign=top width=10><pre>split
+    pusher: C1
+    popper1: Interpreter
+    popper2: C2
+</pre></td>
+<td nowrap valign=top width=10><pre>    pusher: package group free, core group free
+    popper1: package group free, core group free
+    popper2: package group free, core group free
+</pre></td>
+<td        valign=top width=10>
+<pre>[-XX:+StressLCM, -XX:+StressGCM, -XX:+StressIGVN, -XX:+StressCCP, -XX:StressSeed=919220979]</pre>
+</td>
+<td align='center' bgColor='green '>OK</td>
+<td align='right' width='33.333333333333336%' bgColor=#00ff00>22855916</td>
+<td align='right' width='33.333333333333336%' bgColor=#00ff00>4237145</td>
+<td align='right' width='33.333333333333336%' bgColor=#00ff00>3645390</td>
+</tr>
+<tr>
+<td nowrap valign=top width=10><pre>split
+    pusher: C2
+    popper1: Interpreter
+    popper2: C2
+</pre></td>
+<td nowrap valign=top width=10><pre>    pusher: package group free, core group free
+    popper1: package group free, core group free
+    popper2: package group free, core group free
+</pre></td>
+<td        valign=top width=10>
+</td>
+<td align='center' bgColor='green '>OK</td>
+<td align='right' width='33.333333333333336%' bgColor=#00ff00>18897058</td>
+<td align='right' width='33.333333333333336%' bgColor=#00ff00>4384105</td>
+<td align='right' width='33.333333333333336%' bgColor=#00ff00>3269128</td>
+</tr>
+<tr>
+<td nowrap valign=top width=10><pre>split
+    pusher: C2
+    popper1: Interpreter
+    popper2: C2
+</pre></td>
+<td nowrap valign=top width=10><pre>    pusher: package group free, core group free
+    popper1: package group free, core group free
+    popper2: package group free, core group free
+</pre></td>
+<td        valign=top width=10>
+<pre>[-XX:+StressLCM, -XX:+StressGCM, -XX:+StressIGVN, -XX:+StressCCP, -XX:StressSeed=1043433565]</pre>
+</td>
+<td align='center' bgColor='green '>OK</td>
+<td align='right' width='33.333333333333336%' bgColor=#00ff00>24258251</td>
+<td align='right' width='33.333333333333336%' bgColor=#00ff00>4582827</td>
+<td align='right' width='33.333333333333336%' bgColor=#00ff00>3668893</td>
+</tr>
+<tr>
+<td nowrap valign=top width=10><pre>split
+    pusher: C2
+    popper1: Interpreter
+    popper2: C2
+</pre></td>
+<td nowrap valign=top width=10><pre>    pusher: package group free, core group free
+    popper1: package group free, core group free
+    popper2: package group free, core group free
+</pre></td>
+<td        valign=top width=10>
+<pre>[-XX:+StressLCM, -XX:+StressGCM, -XX:+StressIGVN, -XX:+StressCCP, -XX:StressSeed=192906396]</pre>
+</td>
+<td align='center' bgColor='green '>OK</td>
+<td align='right' width='33.333333333333336%' bgColor=#00ff00>22757002</td>
+<td align='right' width='33.333333333333336%' bgColor=#00ff00>5705803</td>
+<td align='right' width='33.333333333333336%' bgColor=#00ff00>3934526</td>
+</tr>
+<tr>
+<td nowrap valign=top width=10><pre>split
+    pusher: C2
+    popper1: Interpreter
+    popper2: C2
+</pre></td>
+<td nowrap valign=top width=10><pre>    pusher: package group free, core group free
+    popper1: package group free, core group free
+    popper2: package group free, core group free
+</pre></td>
+<td        valign=top width=10>
+<pre>[-XX:+StressLCM, -XX:+StressGCM, -XX:+StressIGVN, -XX:+StressCCP, -XX:StressSeed=1987651706]</pre>
+</td>
+<td align='center' bgColor='green '>OK</td>
+<td align='right' width='33.333333333333336%' bgColor=#00ff00>23414560</td>
+<td align='right' width='33.333333333333336%' bgColor=#00ff00>5089928</td>
+<td align='right' width='33.333333333333336%' bgColor=#00ff00>3391083</td>
+</tr>
+<tr>
+<td nowrap valign=top width=10><pre>split
+    pusher: C2
+    popper1: Interpreter
+    popper2: C2
+</pre></td>
+<td nowrap valign=top width=10><pre>    pusher: package group free, core group free
+    popper1: package group free, core group free
+    popper2: package group free, core group free
+</pre></td>
+<td        valign=top width=10>
+<pre>[-XX:+StressLCM, -XX:+StressGCM, -XX:+StressIGVN, -XX:+StressCCP, -XX:StressSeed=748876853]</pre>
+</td>
+<td align='center' bgColor='green '>OK</td>
+<td align='right' width='33.333333333333336%' bgColor=#00ff00>22995480</td>
+<td align='right' width='33.333333333333336%' bgColor=#00ff00>4283992</td>
+<td align='right' width='33.333333333333336%' bgColor=#00ff00>3530659</td>
+</tr>
+<tr>
+<td nowrap valign=top width=10><pre>split
+    pusher: C2
+    popper1: Interpreter
+    popper2: C2
+</pre></td>
+<td nowrap valign=top width=10><pre>    pusher: package group free, core group free
+    popper1: package group free, core group free
+    popper2: package group free, core group free
+</pre></td>
+<td        valign=top width=10>
+<pre>[-XX:+StressLCM, -XX:+StressGCM, -XX:+StressIGVN, -XX:+StressCCP, -XX:StressSeed=833698265]</pre>
+</td>
+<td align='center' bgColor='green '>OK</td>
+<td align='right' width='33.333333333333336%' bgColor=#00ff00>21967346</td>
+<td align='right' width='33.333333333333336%' bgColor=#00ff00>4096624</td>
+<td align='right' width='33.333333333333336%' bgColor=#00ff00>3742641</td>
+</tr>
+<tr>
+<td nowrap valign=top width=10><pre>split
+    pusher: Interpreter
+    popper1: C1
+    popper2: C2
+</pre></td>
+<td nowrap valign=top width=10><pre>    pusher: package group free, core group free
+    popper1: package group free, core group free
+    popper2: package group free, core group free
+</pre></td>
+<td        valign=top width=10>
+</td>
+<td align='center' bgColor='green '>OK</td>
+<td align='right' width='33.333333333333336%' bgColor=#00ff00>2886690</td>
+<td align='right' width='33.333333333333336%' bgColor=#00ff00>3576110</td>
+<td align='right' width='33.333333333333336%' bgColor=#00ff00>33235651</td>
+</tr>
+<tr>
+<td nowrap valign=top width=10><pre>split
+    pusher: Interpreter
+    popper1: C1
+    popper2: C2
+</pre></td>
+<td nowrap valign=top width=10><pre>    pusher: package group free, core group free
+    popper1: package group free, core group free
+    popper2: package group free, core group free
+</pre></td>
+<td        valign=top width=10>
+<pre>[-XX:+StressLCM, -XX:+StressGCM, -XX:+StressIGVN, -XX:+StressCCP, -XX:StressSeed=1026851579]</pre>
+</td>
+<td align='center' bgColor='green '>OK</td>
+<td align='right' width='33.333333333333336%' bgColor=#00ff00>2925446</td>
+<td align='right' width='33.333333333333336%' bgColor=#00ff00>3970812</td>
+<td align='right' width='33.333333333333336%' bgColor=#00ff00>30242193</td>
+</tr>
+<tr>
+<td nowrap valign=top width=10><pre>split
+    pusher: Interpreter
+    popper1: C1
+    popper2: C2
+</pre></td>
+<td nowrap valign=top width=10><pre>    pusher: package group free, core group free
+    popper1: package group free, core group free
+    popper2: package group free, core group free
+</pre></td>
+<td        valign=top width=10>
+<pre>[-XX:+StressLCM, -XX:+StressGCM, -XX:+StressIGVN, -XX:+StressCCP, -XX:StressSeed=1124775165]</pre>
+</td>
+<td align='center' bgColor='green '>OK</td>
+<td align='right' width='33.333333333333336%' bgColor=#00ff00>2904610</td>
+<td align='right' width='33.333333333333336%' bgColor=#00ff00>3443328</td>
+<td align='right' width='33.333333333333336%' bgColor=#00ff00>26960753</td>
+</tr>
+<tr>
+<td nowrap valign=top width=10><pre>split
+    pusher: Interpreter
+    popper1: C1
+    popper2: C2
+</pre></td>
+<td nowrap valign=top width=10><pre>    pusher: package group free, core group free
+    popper1: package group free, core group free
+    popper2: package group free, core group free
+</pre></td>
+<td        valign=top width=10>
+<pre>[-XX:+StressLCM, -XX:+StressGCM, -XX:+StressIGVN, -XX:+StressCCP, -XX:StressSeed=114514870]</pre>
+</td>
+<td align='center' bgColor='green '>OK</td>
+<td align='right' width='33.333333333333336%' bgColor=#00ff00>3202740</td>
+<td align='right' width='33.333333333333336%' bgColor=#00ff00>3849465</td>
+<td align='right' width='33.333333333333336%' bgColor=#00ff00>27690086</td>
+</tr>
+<tr>
+<td nowrap valign=top width=10><pre>split
+    pusher: Interpreter
+    popper1: C1
+    popper2: C2
+</pre></td>
+<td nowrap valign=top width=10><pre>    pusher: package group free, core group free
+    popper1: package group free, core group free
+    popper2: package group free, core group free
+</pre></td>
+<td        valign=top width=10>
+<pre>[-XX:+StressLCM, -XX:+StressGCM, -XX:+StressIGVN, -XX:+StressCCP, -XX:StressSeed=1629576338]</pre>
+</td>
+<td align='center' bgColor='green '>OK</td>
+<td align='right' width='33.333333333333336%' bgColor=#00ff00>3070284</td>
+<td align='right' width='33.333333333333336%' bgColor=#00ff00>4569459</td>
+<td align='right' width='33.333333333333336%' bgColor=#00ff00>28065108</td>
+</tr>
+<tr>
+<td nowrap valign=top width=10><pre>split
+    pusher: Interpreter
+    popper1: C1
+    popper2: C2
+</pre></td>
+<td nowrap valign=top width=10><pre>    pusher: package group free, core group free
+    popper1: package group free, core group free
+    popper2: package group free, core group free
+</pre></td>
+<td        valign=top width=10>
+<pre>[-XX:+StressLCM, -XX:+StressGCM, -XX:+StressIGVN, -XX:+StressCCP, -XX:StressSeed=67873044]</pre>
+</td>
+<td align='center' bgColor='green '>OK</td>
+<td align='right' width='33.333333333333336%' bgColor=#00ff00>3208945</td>
+<td align='right' width='33.333333333333336%' bgColor=#00ff00>3699132</td>
+<td align='right' width='33.333333333333336%' bgColor=#00ff00>34766694</td>
+</tr>
+<tr>
+<td nowrap valign=top width=10><pre>split
+    pusher: C1
+    popper1: C1
+    popper2: C2
+</pre></td>
+<td nowrap valign=top width=10><pre>    pusher: package group free, core group free
+    popper1: package group free, core group free
+    popper2: package group free, core group free
+</pre></td>
+<td        valign=top width=10>
+</td>
+<td align='center' bgColor='green '>OK</td>
+<td align='right' width='33.333333333333336%' bgColor=#00ff00>9272406</td>
+<td align='right' width='33.333333333333336%' bgColor=#00ff00>14059612</td>
+<td align='right' width='33.333333333333336%' bgColor=#00ff00>21865313</td>
+</tr>
+<tr>
+<td nowrap valign=top width=10><pre>split
+    pusher: C1
+    popper1: C1
+    popper2: C2
+</pre></td>
+<td nowrap valign=top width=10><pre>    pusher: package group free, core group free
+    popper1: package group free, core group free
+    popper2: package group free, core group free
+</pre></td>
+<td        valign=top width=10>
+<pre>[-XX:+StressLCM, -XX:+StressGCM, -XX:+StressIGVN, -XX:+StressCCP, -XX:StressSeed=1159050266]</pre>
+</td>
+<td align='center' bgColor='green '>OK</td>
+<td align='right' width='33.333333333333336%' bgColor=#00ff00>16841522</td>
+<td align='right' width='33.333333333333336%' bgColor=#00ff00>14021970</td>
+<td align='right' width='33.333333333333336%' bgColor=#00ff00>28997519</td>
+</tr>
+<tr>
+<td nowrap valign=top width=10><pre>split
+    pusher: C1
+    popper1: C1
+    popper2: C2
+</pre></td>
+<td nowrap valign=top width=10><pre>    pusher: package group free, core group free
+    popper1: package group free, core group free
+    popper2: package group free, core group free
+</pre></td>
+<td        valign=top width=10>
+<pre>[-XX:+StressLCM, -XX:+StressGCM, -XX:+StressIGVN, -XX:+StressCCP, -XX:StressSeed=1852561519]</pre>
+</td>
+<td align='center' bgColor='green '>OK</td>
+<td align='right' width='33.333333333333336%' bgColor=#00ff00>11504091</td>
+<td align='right' width='33.333333333333336%' bgColor=#00ff00>15128267</td>
+<td align='right' width='33.333333333333336%' bgColor=#00ff00>23992173</td>
+</tr>
+<tr>
+<td nowrap valign=top width=10><pre>split
+    pusher: C1
+    popper1: C1
+    popper2: C2
+</pre></td>
+<td nowrap valign=top width=10><pre>    pusher: package group free, core group free
+    popper1: package group free, core group free
+    popper2: package group free, core group free
+</pre></td>
+<td        valign=top width=10>
+<pre>[-XX:+StressLCM, -XX:+StressGCM, -XX:+StressIGVN, -XX:+StressCCP, -XX:StressSeed=65214768]</pre>
+</td>
+<td align='center' bgColor='green '>OK</td>
+<td align='right' width='33.333333333333336%' bgColor=#00ff00>12719664</td>
+<td align='right' width='33.333333333333336%' bgColor=#00ff00>15882665</td>
+<td align='right' width='33.333333333333336%' bgColor=#00ff00>26988602</td>
+</tr>
+<tr>
+<td nowrap valign=top width=10><pre>split
+    pusher: C1
+    popper1: C1
+    popper2: C2
+</pre></td>
+<td nowrap valign=top width=10><pre>    pusher: package group free, core group free
+    popper1: package group free, core group free
+    popper2: package group free, core group free
+</pre></td>
+<td        valign=top width=10>
+<pre>[-XX:+StressLCM, -XX:+StressGCM, -XX:+StressIGVN, -XX:+StressCCP, -XX:StressSeed=7489775]</pre>
+</td>
+<td align='center' bgColor='green '>OK</td>
+<td align='right' width='33.333333333333336%' bgColor=#00ff00>9059902</td>
+<td align='right' width='33.333333333333336%' bgColor=#00ff00>16505776</td>
+<td align='right' width='33.333333333333336%' bgColor=#00ff00>23942693</td>
+</tr>
+<tr>
+<td nowrap valign=top width=10><pre>split
+    pusher: C1
+    popper1: C1
+    popper2: C2
+</pre></td>
+<td nowrap valign=top width=10><pre>    pusher: package group free, core group free
+    popper1: package group free, core group free
+    popper2: package group free, core group free
+</pre></td>
+<td        valign=top width=10>
+<pre>[-XX:+StressLCM, -XX:+StressGCM, -XX:+StressIGVN, -XX:+StressCCP, -XX:StressSeed=837351540]</pre>
+</td>
+<td align='center' bgColor='green '>OK</td>
+<td align='right' width='33.333333333333336%' bgColor=#00ff00>11676798</td>
+<td align='right' width='33.333333333333336%' bgColor=#00ff00>15536258</td>
+<td align='right' width='33.333333333333336%' bgColor=#00ff00>25101075</td>
+</tr>
+<tr>
+<td nowrap valign=top width=10><pre>split
+    pusher: C2
+    popper1: C1
+    popper2: C2
+</pre></td>
+<td nowrap valign=top width=10><pre>    pusher: package group free, core group free
+    popper1: package group free, core group free
+    popper2: package group free, core group free
+</pre></td>
+<td        valign=top width=10>
+</td>
+<td align='center' bgColor='green '>OK</td>
+<td align='right' width='33.333333333333336%' bgColor=#00ff00>11197874</td>
+<td align='right' width='33.333333333333336%' bgColor=#00ff00>20594113</td>
+<td align='right' width='33.333333333333336%' bgColor=#00ff00>29144224</td>
+</tr>
+<tr>
+<td nowrap valign=top width=10><pre>split
+    pusher: C2
+    popper1: C1
+    popper2: C2
+</pre></td>
+<td nowrap valign=top width=10><pre>    pusher: package group free, core group free
+    popper1: package group free, core group free
+    popper2: package group free, core group free
+</pre></td>
+<td        valign=top width=10>
+<pre>[-XX:+StressLCM, -XX:+StressGCM, -XX:+StressIGVN, -XX:+StressCCP, -XX:StressSeed=1244942333]</pre>
+</td>
+<td align='center' bgColor='green '>OK</td>
+<td align='right' width='33.333333333333336%' bgColor=#00ff00>12371246</td>
+<td align='right' width='33.333333333333336%' bgColor=#00ff00>16184538</td>
+<td align='right' width='33.333333333333336%' bgColor=#00ff00>26021387</td>
+</tr>
+<tr>
+<td nowrap valign=top width=10><pre>split
+    pusher: C2
+    popper1: C1
+    popper2: C2
+</pre></td>
+<td nowrap valign=top width=10><pre>    pusher: package group free, core group free
+    popper1: package group free, core group free
+    popper2: package group free, core group free
+</pre></td>
+<td        valign=top width=10>
+<pre>[-XX:+StressLCM, -XX:+StressGCM, -XX:+StressIGVN, -XX:+StressCCP, -XX:StressSeed=1971111273]</pre>
+</td>
+<td align='center' bgColor='green '>OK</td>
+<td align='right' width='33.333333333333336%' bgColor=#00ff00>10256528</td>
+<td align='right' width='33.333333333333336%' bgColor=#00ff00>13883144</td>
+<td align='right' width='33.333333333333336%' bgColor=#00ff00>20740219</td>
+</tr>
+<tr>
+<td nowrap valign=top width=10><pre>split
+    pusher: C2
+    popper1: C1
+    popper2: C2
+</pre></td>
+<td nowrap valign=top width=10><pre>    pusher: package group free, core group free
+    popper1: package group free, core group free
+    popper2: package group free, core group free
+</pre></td>
+<td        valign=top width=10>
+<pre>[-XX:+StressLCM, -XX:+StressGCM, -XX:+StressIGVN, -XX:+StressCCP, -XX:StressSeed=931745921]</pre>
+</td>
+<td align='center' bgColor='green '>OK</td>
+<td align='right' width='33.333333333333336%' bgColor=#00ff00>11394856</td>
+<td align='right' width='33.333333333333336%' bgColor=#00ff00>15265482</td>
+<td align='right' width='33.333333333333336%' bgColor=#00ff00>23738913</td>
+</tr>
+<tr>
+<td nowrap valign=top width=10><pre>split
+    pusher: C2
+    popper1: C1
+    popper2: C2
+</pre></td>
+<td nowrap valign=top width=10><pre>    pusher: package group free, core group free
+    popper1: package group free, core group free
+    popper2: package group free, core group free
+</pre></td>
+<td        valign=top width=10>
+<pre>[-XX:+StressLCM, -XX:+StressGCM, -XX:+StressIGVN, -XX:+StressCCP, -XX:StressSeed=944864838]</pre>
+</td>
+<td align='center' bgColor='green '>OK</td>
+<td align='right' width='33.333333333333336%' bgColor=#00ff00>11580006</td>
+<td align='right' width='33.333333333333336%' bgColor=#00ff00>15746847</td>
+<td align='right' width='33.333333333333336%' bgColor=#00ff00>24270478</td>
+</tr>
+<tr>
+<td nowrap valign=top width=10><pre>split
+    pusher: C2
+    popper1: C1
+    popper2: C2
+</pre></td>
+<td nowrap valign=top width=10><pre>    pusher: package group free, core group free
+    popper1: package group free, core group free
+    popper2: package group free, core group free
+</pre></td>
+<td        valign=top width=10>
+<pre>[-XX:+StressLCM, -XX:+StressGCM, -XX:+StressIGVN, -XX:+StressCCP, -XX:StressSeed=990348544]</pre>
+</td>
+<td align='center' bgColor='green '>OK</td>
+<td align='right' width='33.333333333333336%' bgColor=#00ff00>8546216</td>
+<td align='right' width='33.333333333333336%' bgColor=#00ff00>14655381</td>
+<td align='right' width='33.333333333333336%' bgColor=#00ff00>19855574</td>
+</tr>
+<tr>
+<td nowrap valign=top width=10><pre>split
+    pusher: Interpreter
+    popper1: C2
+    popper2: C2
+</pre></td>
+<td nowrap valign=top width=10><pre>    pusher: package group free, core group free
+    popper1: package group free, core group free
+    popper2: package group free, core group free
+</pre></td>
+<td        valign=top width=10>
+</td>
+<td align='center' bgColor='green '>OK</td>
+<td align='right' width='33.333333333333336%' bgColor=#00ff00>3068620</td>
+<td align='right' width='33.333333333333336%' bgColor=#00ff00>3440154</td>
+<td align='right' width='33.333333333333336%' bgColor=#00ff00>32483117</td>
+</tr>
+<tr>
+<td nowrap valign=top width=10><pre>split
+    pusher: Interpreter
+    popper1: C2
+    popper2: C2
+</pre></td>
+<td nowrap valign=top width=10><pre>    pusher: package group free, core group free
+    popper1: package group free, core group free
+    popper2: package group free, core group free
+</pre></td>
+<td        valign=top width=10>
+<pre>[-XX:+StressLCM, -XX:+StressGCM, -XX:+StressIGVN, -XX:+StressCCP, -XX:StressSeed=1117369381]</pre>
+</td>
+<td align='center' bgColor='green '>OK</td>
+<td align='right' width='33.333333333333336%' bgColor=#00ff00>3055551</td>
+<td align='right' width='33.333333333333336%' bgColor=#00ff00>3882501</td>
+<td align='right' width='33.333333333333336%' bgColor=#00ff00>32258639</td>
+</tr>
+<tr>
+<td nowrap valign=top width=10><pre>split
+    pusher: Interpreter
+    popper1: C2
+    popper2: C2
+</pre></td>
+<td nowrap valign=top width=10><pre>    pusher: package group free, core group free
+    popper1: package group free, core group free
+    popper2: package group free, core group free
+</pre></td>
+<td        valign=top width=10>
+<pre>[-XX:+StressLCM, -XX:+StressGCM, -XX:+StressIGVN, -XX:+StressCCP, -XX:StressSeed=185384930]</pre>
+</td>
+<td align='center' bgColor='green '>OK</td>
+<td align='right' width='33.333333333333336%' bgColor=#00ff00>3725622</td>
+<td align='right' width='33.333333333333336%' bgColor=#00ff00>3340796</td>
+<td align='right' width='33.333333333333336%' bgColor=#00ff00>25842913</td>
+</tr>
+<tr>
+<td nowrap valign=top width=10><pre>split
+    pusher: Interpreter
+    popper1: C2
+    popper2: C2
+</pre></td>
+<td nowrap valign=top width=10><pre>    pusher: package group free, core group free
+    popper1: package group free, core group free
+    popper2: package group free, core group free
+</pre></td>
+<td        valign=top width=10>
+<pre>[-XX:+StressLCM, -XX:+StressGCM, -XX:+StressIGVN, -XX:+StressCCP, -XX:StressSeed=298898921]</pre>
+</td>
+<td align='center' bgColor='green '>OK</td>
+<td align='right' width='33.333333333333336%' bgColor=#00ff00>3070127</td>
+<td align='right' width='33.333333333333336%' bgColor=#00ff00>3403676</td>
+<td align='right' width='33.333333333333336%' bgColor=#00ff00>32190408</td>
+</tr>
+<tr>
+<td nowrap valign=top width=10><pre>split
+    pusher: Interpreter
+    popper1: C2
+    popper2: C2
+</pre></td>
+<td nowrap valign=top width=10><pre>    pusher: package group free, core group free
+    popper1: package group free, core group free
+    popper2: package group free, core group free
+</pre></td>
+<td        valign=top width=10>
+<pre>[-XX:+StressLCM, -XX:+StressGCM, -XX:+StressIGVN, -XX:+StressCCP, -XX:StressSeed=807463413]</pre>
+</td>
+<td align='center' bgColor='green '>OK</td>
+<td align='right' width='33.333333333333336%' bgColor=#00ff00>3738554</td>
+<td align='right' width='33.333333333333336%' bgColor=#00ff00>3400433</td>
+<td align='right' width='33.333333333333336%' bgColor=#00ff00>30716264</td>
+</tr>
+<tr>
+<td nowrap valign=top width=10><pre>split
+    pusher: Interpreter
+    popper1: C2
+    popper2: C2
+</pre></td>
+<td nowrap valign=top width=10><pre>    pusher: package group free, core group free
+    popper1: package group free, core group free
+    popper2: package group free, core group free
+</pre></td>
+<td        valign=top width=10>
+<pre>[-XX:+StressLCM, -XX:+StressGCM, -XX:+StressIGVN, -XX:+StressCCP, -XX:StressSeed=809576234]</pre>
+</td>
+<td align='center' bgColor='green '>OK</td>
+<td align='right' width='33.333333333333336%' bgColor=#00ff00>3403293</td>
+<td align='right' width='33.333333333333336%' bgColor=#00ff00>3441789</td>
+<td align='right' width='33.333333333333336%' bgColor=#00ff00>31010169</td>
+</tr>
+<tr>
+<td nowrap valign=top width=10><pre>split
+    pusher: C1
+    popper1: C2
+    popper2: C2
+</pre></td>
+<td nowrap valign=top width=10><pre>    pusher: package group free, core group free
+    popper1: package group free, core group free
+    popper2: package group free, core group free
+</pre></td>
+<td        valign=top width=10>
+</td>
+<td align='center' bgColor='green '>OK</td>
+<td align='right' width='33.333333333333336%' bgColor=#00ff00>16053957</td>
+<td align='right' width='33.333333333333336%' bgColor=#00ff00>16177596</td>
+<td align='right' width='33.333333333333336%' bgColor=#00ff00>31879058</td>
+</tr>
+<tr>
+<td nowrap valign=top width=10><pre>split
+    pusher: C1
+    popper1: C2
+    popper2: C2
+</pre></td>
+<td nowrap valign=top width=10><pre>    pusher: package group free, core group free
+    popper1: package group free, core group free
+    popper2: package group free, core group free
+</pre></td>
+<td        valign=top width=10>
+<pre>[-XX:+StressLCM, -XX:+StressGCM, -XX:+StressIGVN, -XX:+StressCCP, -XX:StressSeed=1864378452]</pre>
+</td>
+<td align='center' bgColor='green '>OK</td>
+<td align='right' width='33.333333333333336%' bgColor=#00ff00>14997836</td>
+<td align='right' width='33.333333333333336%' bgColor=#00ff00>15296659</td>
+<td align='right' width='33.333333333333336%' bgColor=#00ff00>29474356</td>
+</tr>
+<tr>
+<td nowrap valign=top width=10><pre>split
+    pusher: C1
+    popper1: C2
+    popper2: C2
+</pre></td>
+<td nowrap valign=top width=10><pre>    pusher: package group free, core group free
+    popper1: package group free, core group free
+    popper2: package group free, core group free
+</pre></td>
+<td        valign=top width=10>
+<pre>[-XX:+StressLCM, -XX:+StressGCM, -XX:+StressIGVN, -XX:+StressCCP, -XX:StressSeed=38302503]</pre>
+</td>
+<td align='center' bgColor='green '>OK</td>
+<td align='right' width='33.333333333333336%' bgColor=#00ff00>14339999</td>
+<td align='right' width='33.333333333333336%' bgColor=#00ff00>14271109</td>
+<td align='right' width='33.333333333333336%' bgColor=#00ff00>25454063</td>
+</tr>
+<tr>
+<td nowrap valign=top width=10><pre>split
+    pusher: C1
+    popper1: C2
+    popper2: C2
+</pre></td>
+<td nowrap valign=top width=10><pre>    pusher: package group free, core group free
+    popper1: package group free, core group free
+    popper2: package group free, core group free
+</pre></td>
+<td        valign=top width=10>
+<pre>[-XX:+StressLCM, -XX:+StressGCM, -XX:+StressIGVN, -XX:+StressCCP, -XX:StressSeed=70881026]</pre>
+</td>
+<td align='center' bgColor='green '>OK</td>
+<td align='right' width='33.333333333333336%' bgColor=#00ff00>13364407</td>
+<td align='right' width='33.333333333333336%' bgColor=#00ff00>14062771</td>
+<td align='right' width='33.333333333333336%' bgColor=#00ff00>25583273</td>
+</tr>
+<tr>
+<td nowrap valign=top width=10><pre>split
+    pusher: C1
+    popper1: C2
+    popper2: C2
+</pre></td>
+<td nowrap valign=top width=10><pre>    pusher: package group free, core group free
+    popper1: package group free, core group free
+    popper2: package group free, core group free
+</pre></td>
+<td        valign=top width=10>
+<pre>[-XX:+StressLCM, -XX:+StressGCM, -XX:+StressIGVN, -XX:+StressCCP, -XX:StressSeed=82173756]</pre>
+</td>
+<td align='center' bgColor='green '>OK</td>
+<td align='right' width='33.333333333333336%' bgColor=#00ff00>12225793</td>
+<td align='right' width='33.333333333333336%' bgColor=#00ff00>12804895</td>
+<td align='right' width='33.333333333333336%' bgColor=#00ff00>24426483</td>
+</tr>
+<tr>
+<td nowrap valign=top width=10><pre>split
+    pusher: C1
+    popper1: C2
+    popper2: C2
+</pre></td>
+<td nowrap valign=top width=10><pre>    pusher: package group free, core group free
+    popper1: package group free, core group free
+    popper2: package group free, core group free
+</pre></td>
+<td        valign=top width=10>
+<pre>[-XX:+StressLCM, -XX:+StressGCM, -XX:+StressIGVN, -XX:+StressCCP, -XX:StressSeed=910796944]</pre>
+</td>
+<td align='center' bgColor='green '>OK</td>
+<td align='right' width='33.333333333333336%' bgColor=#00ff00>11296606</td>
+<td align='right' width='33.333333333333336%' bgColor=#00ff00>11870158</td>
+<td align='right' width='33.333333333333336%' bgColor=#00ff00>20791527</td>
+</tr>
+<tr>
+<td nowrap valign=top width=10><pre>split
+    pusher: C2
+    popper1: C2
+    popper2: C2
+</pre></td>
+<td nowrap valign=top width=10><pre>    pusher: package group free, core group free
+    popper1: package group free, core group free
+    popper2: package group free, core group free
+</pre></td>
+<td        valign=top width=10>
+</td>
+<td align='center' bgColor='green '>OK</td>
+<td align='right' width='33.333333333333336%' bgColor=#00ff00>15999581</td>
+<td align='right' width='33.333333333333336%' bgColor=#00ff00>16450165</td>
+<td align='right' width='33.333333333333336%' bgColor=#00ff00>29797185</td>
+</tr>
+<tr>
+<td nowrap valign=top width=10><pre>split
+    pusher: C2
+    popper1: C2
+    popper2: C2
+</pre></td>
+<td nowrap valign=top width=10><pre>    pusher: package group free, core group free
+    popper1: package group free, core group free
+    popper2: package group free, core group free
+</pre></td>
+<td        valign=top width=10>
+<pre>[-XX:+StressLCM, -XX:+StressGCM, -XX:+StressIGVN, -XX:+StressCCP, -XX:StressSeed=1477661120]</pre>
+</td>
+<td align='center' bgColor='green '>OK</td>
+<td align='right' width='33.333333333333336%' bgColor=#00ff00>13173208</td>
+<td align='right' width='33.333333333333336%' bgColor=#00ff00>13547388</td>
+<td align='right' width='33.333333333333336%' bgColor=#00ff00>24159935</td>
+</tr>
+<tr>
+<td nowrap valign=top width=10><pre>split
+    pusher: C2
+    popper1: C2
+    popper2: C2
+</pre></td>
+<td nowrap valign=top width=10><pre>    pusher: package group free, core group free
+    popper1: package group free, core group free
+    popper2: package group free, core group free
+</pre></td>
+<td        valign=top width=10>
+<pre>[-XX:+StressLCM, -XX:+StressGCM, -XX:+StressIGVN, -XX:+StressCCP, -XX:StressSeed=337572884]</pre>
+</td>
+<td align='center' bgColor='green '>OK</td>
+<td align='right' width='33.333333333333336%' bgColor=#00ff00>10570419</td>
+<td align='right' width='33.333333333333336%' bgColor=#00ff00>11363556</td>
+<td align='right' width='33.333333333333336%' bgColor=#00ff00>18788476</td>
+</tr>
+<tr>
+<td nowrap valign=top width=10><pre>split
+    pusher: C2
+    popper1: C2
+    popper2: C2
+</pre></td>
+<td nowrap valign=top width=10><pre>    pusher: package group free, core group free
+    popper1: package group free, core group free
+    popper2: package group free, core group free
+</pre></td>
+<td        valign=top width=10>
+<pre>[-XX:+StressLCM, -XX:+StressGCM, -XX:+StressIGVN, -XX:+StressCCP, -XX:StressSeed=594854756]</pre>
+</td>
+<td align='center' bgColor='green '>OK</td>
+<td align='right' width='33.333333333333336%' bgColor=#00ff00>10523677</td>
+<td align='right' width='33.333333333333336%' bgColor=#00ff00>10606828</td>
+<td align='right' width='33.333333333333336%' bgColor=#00ff00>18363146</td>
+</tr>
+<tr>
+<td nowrap valign=top width=10><pre>split
+    pusher: C2
+    popper1: C2
+    popper2: C2
+</pre></td>
+<td nowrap valign=top width=10><pre>    pusher: package group free, core group free
+    popper1: package group free, core group free
+    popper2: package group free, core group free
+</pre></td>
+<td        valign=top width=10>
+<pre>[-XX:+StressLCM, -XX:+StressGCM, -XX:+StressIGVN, -XX:+StressCCP, -XX:StressSeed=608630917]</pre>
+</td>
+<td align='center' bgColor='green '>OK</td>
+<td align='right' width='33.333333333333336%' bgColor=#00ff00>15813661</td>
+<td align='right' width='33.333333333333336%' bgColor=#00ff00>15893751</td>
+<td align='right' width='33.333333333333336%' bgColor=#00ff00>30508799</td>
+</tr>
+<tr>
+<td nowrap valign=top width=10><pre>split
+    pusher: C2
+    popper1: C2
+    popper2: C2
+</pre></td>
+<td nowrap valign=top width=10><pre>    pusher: package group free, core group free
+    popper1: package group free, core group free
+    popper2: package group free, core group free
+</pre></td>
+<td        valign=top width=10>
+<pre>[-XX:+StressLCM, -XX:+StressGCM, -XX:+StressIGVN, -XX:+StressCCP, -XX:StressSeed=870881350]</pre>
+</td>
+<td align='center' bgColor='green '>OK</td>
+<td align='right' width='33.333333333333336%' bgColor=#00ff00>12712955</td>
+<td align='right' width='33.333333333333336%' bgColor=#00ff00>12971727</td>
+<td align='right' width='33.333333333333336%' bgColor=#00ff00>23065929</td>
+</tr>
+</table>
+<h3>Messages</h3>
+<h3>VM Output Streams</h3>
+<h3>VM Error Streams</h3>
+</body>
+</html>
